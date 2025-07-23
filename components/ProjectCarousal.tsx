@@ -9,7 +9,8 @@ import {
   useTransform,
 } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
-import { projects } from "@/data/projects";
+import { fetchProjects } from "@/lib/projects";
+import { Project } from "@/data/projects";
 import ProjectCard from "./ProjectCard";
 
 const ProjectCarousel = () => {
@@ -17,7 +18,25 @@ const ProjectCarousel = () => {
   const [carouselWidth, setCarouselWidth] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
+  const [projects, setProjects] = useState<Project[]>([]);
+  const [loading, setLoading] = useState(true);
   const animationRef = useRef<any>(null);
+
+  // Load projects on component mount
+  useEffect(() => {
+    const loadProjects = async () => {
+      try {
+        const projectsData = await fetchProjects();
+        setProjects(projectsData);
+      } catch (error) {
+        console.error('Failed to load projects:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadProjects();
+  }, []);
 
   // Motion values for smooth dragging
   const x = useMotionValue(0);
@@ -169,6 +188,15 @@ const ProjectCarousel = () => {
 
     x.set(targetX);
   };
+
+  // Show loading state
+  if (loading) {
+    return (
+      <div className="relative w-full py-8 my-0 overflow-hidden flex items-center justify-center">
+        <div className="text-white text-xl">Loading projects...</div>
+      </div>
+    );
+  }
 
   return (
     <div className="relative w-full py-8 my-0 overflow-hidden">

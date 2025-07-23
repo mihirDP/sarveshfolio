@@ -2,7 +2,7 @@
 
 import { useState, useEffect, MouseEvent } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
-import { projects } from "@/data/projects";
+import { fetchProjects, fetchCategories } from "@/lib/projects";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, X, ChevronLeft, ChevronRight } from "lucide-react";
@@ -23,13 +23,7 @@ interface Project {
   software: string[];
 }
 
-const allCategories = [
-  ...new Set(
-    projects.flatMap((p) =>
-      Array.isArray(p.category) ? p.category : [p.category]
-    )
-  ),
-];
+// Categories will be loaded dynamically
 
 // Software logo mapping
 const softwareLogos: { [key: string]: string } = {
@@ -108,28 +102,43 @@ export default function ProjectsClient() {
   const [showAllMedia, setShowAllMedia] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
-  // Add missing state for share menu
   const [shareMenuOpen, setShareMenuOpen] = useState<number | null>(null);
+  const [projects, setProjects] = useState<Project[]>([]);
+  const [categories, setCategories] = useState<string[]>([]);
+  const [error, setError] = useState<string | null>(null);
 
   const searchParams = useSearchParams();
   const router = useRouter();
 
-  // Add this useEffect to handle loading state
+  // Load projects and categories on component mount
   useEffect(() => {
-    // Simulate loading time and then set loading to false
-    const timer = setTimeout(() => {
-      setIsLoading(false);
-      setIsLoaded(true);
-    }, 1000); // 1 second delay for smooth transition
+    const loadData = async () => {
+      try {
+        setIsLoading(true);
+        const [projectsData, categoriesData] = await Promise.all([
+          fetchProjects(),
+          fetchCategories()
+        ]);
+        setProjects(projectsData);
+        setCategories(categoriesData);
+        setError(null);
+      } catch (err) {
+        setError('Failed to load projects');
+        console.error('Error loading data:', err);
+      } finally {
+        setIsLoading(false);
+        setIsLoaded(true);
+      }
+    };
 
-    return () => clearTimeout(timer);
+    loadData();
   }, []);
 
   // Handle URL parameters for direct project access
   useEffect(() => {
-    const projectSlug = searchParams.get('project');
+    const projectSlug = searchParams.get("project");
     if (projectSlug && !isLoading) {
-      const project = projects.find(p => p.slug === projectSlug);
+      const project = projects.find((p) => p.slug === projectSlug);
       if (project) {
         setSelectedProject(project);
       }
@@ -207,6 +216,8 @@ export default function ProjectsClient() {
             ? project.category.includes(selectedCategory)
             : project.category === selectedCategory
         );
+
+  const allCategories = categories;
 
   // Image carousel component for Bento cards
   const ImageCarousel = ({ images }: { images: MediaItem[] }) => {
