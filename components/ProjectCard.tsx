@@ -4,9 +4,10 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { MediaItem } from "@/data/projects";
+import { useTheme } from "next-themes";
 
 interface ProjectCardProps {
   title: string;
@@ -38,15 +39,15 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   const getProjectUrl = () => {
     const baseUrl = typeof window !== "undefined" ? window.location.origin : "";
     if (slug) {
-      return `${baseUrl}/projects?project=${slug}`;
+      return `${baseUrl}/projects/${slug}`;
     } else if (projectId) {
-      return `${baseUrl}/projects?project=${projectId}`;
+      return `${baseUrl}/projects/${projectId}`;
     } else {
       const titleSlug = title
         .toLowerCase()
         .replace(/\s+/g, "-")
         .replace(/[^a-z0-9-]/g, "");
-      return `${baseUrl}/projects?project=${titleSlug}`;
+      return `${baseUrl}/projects/${titleSlug}`;
     }
   };
 
@@ -106,29 +107,29 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   const handleCardClick = (e: React.MouseEvent) => {
     // Prevent navigation if clicking on the carousel thumbnails or share button
     if (imageCarouselRef.current?.contains(e.target as Node)) return;
-    
+
     // Check if clicking on share button or its children
     const target = e.target as HTMLElement;
-    if (target.closest('[data-share-button]')) {
+    if (target.closest("[data-share-button]")) {
       return; // Don't navigate if clicking share button
     }
-    
+
     // Stop event propagation to prevent carousel drag interference
     e.preventDefault();
     e.stopPropagation();
 
-    // Navigate to projects page with the specific project opened
+    // Navigate to dedicated project page
     if (slug) {
-      router.push(`/projects?project=${slug}`);
+      router.push(`/projects/${slug}`);
     } else if (projectId) {
-      router.push(`/projects?project=${projectId}`);
+      router.push(`/projects/${projectId}`);
     } else {
       // Fallback: create slug from title
       const titleSlug = title
         .toLowerCase()
         .replace(/\s+/g, "-")
         .replace(/[^a-z0-9-]/g, "");
-      router.push(`/projects?project=${titleSlug}`);
+      router.push(`/projects/${titleSlug}`);
     }
   };
 
@@ -137,25 +138,103 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
     e.stopPropagation();
 
     if (slug) {
-      router.push(`/projects?project=${slug}`);
+      router.push(`/projects/${slug}`);
     } else if (projectId) {
-      router.push(`/projects?project=${projectId}`);
+      router.push(`/projects/${projectId}`);
     } else {
       const titleSlug = title
         .toLowerCase()
         .replace(/\s+/g, "-")
         .replace(/[^a-z0-9-]/g, "");
-      router.push(`/projects?project=${titleSlug}`);
+      router.push(`/projects/${titleSlug}`);
     }
   };
 
   const cardVariants = {
-    initial: { scale: 1, rotateY: 0 },
-    hover: {
-      scale: 1.02,
-      rotateY: 2,
-      transition: { type: "spring", stiffness: 300, damping: 30 },
+    hidden: { opacity: 0, y: 20 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.4,
+        ease: "easeOut",
+      },
     },
+    hover: {
+      y: -3,
+      boxShadow: "0 4px 20px rgba(0,0,0,0.08)",
+      transition: {
+        duration: 0.3,
+        ease: "easeInOut",
+      },
+    },
+  };
+
+  // Responsive styles based on screen size
+  const useResponsiveStyles = () => {
+    // Default styles for server-side rendering
+    const defaultStyles = {
+      titleFontSize: "text-lg",
+      descriptionFontSize: "text-sm",
+      padding: "p-4",
+      maxSoftwareItems: 4,
+      isMobile: false,
+      isTablet: false,
+    };
+
+    const [styles, setStyles] = useState(defaultStyles);
+    const [isMounted, setIsMounted] = useState(false);
+
+    useEffect(() => {
+      setIsMounted(true);
+
+      const updateStyles = () => {
+        if (typeof window === "undefined") return;
+
+        if (window.innerWidth < 640) {
+          // Mobile
+          setStyles({
+            titleFontSize: "text-base",
+            descriptionFontSize: "text-xs",
+            padding: "p-3",
+            maxSoftwareItems: 3,
+            isMobile: true,
+            isTablet: false,
+          });
+        } else if (window.innerWidth < 1024) {
+          // Tablet
+          setStyles({
+            titleFontSize: "text-md",
+            descriptionFontSize: "text-xs",
+            padding: "p-3.5",
+            maxSoftwareItems: 3,
+            isMobile: false,
+            isTablet: true,
+          });
+        } else {
+          // Desktop
+          setStyles({
+            titleFontSize: "text-lg",
+            descriptionFontSize: "text-sm",
+            padding: "p-4",
+            maxSoftwareItems: 4,
+            isMobile: false,
+            isTablet: false,
+          });
+        }
+      };
+
+      // Set initial styles
+      updateStyles();
+
+      // Add resize listener
+      window.addEventListener("resize", updateStyles);
+
+      // Cleanup
+      return () => window.removeEventListener("resize", updateStyles);
+    }, []);
+
+    return isMounted ? styles : defaultStyles;
   };
 
   const contentVariants = {
@@ -163,66 +242,151 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
     hover: {
       opacity: 1,
       y: 0,
-      transition: { delay: 0.1, duration: 0.3, ease: "easeOut" },
+      transition: { delay: 0.1, duration: 0.4, ease: "easeInOut" },
     },
+  };
+
+  const glowVariants = {
+    initial: { opacity: 0 },
+    hover: { opacity: 0.1, transition: { duration: 0.4, ease: "easeInOut" } },
   };
 
   // Find the first image in the media array to use as thumbnail
   const thumbnailImage =
     media.find((item) => item.type === "image")?.url || "/placeholder.svg";
 
-  // Software logo mapping
-  const softwareLogos: { [key: string]: string } = {
-    "Unreal Engine": "/UEWhite.png",
-    Blender: "/blender-whitecom.png",
-    "Substance Painter": "/Adobe_Substance_3D_Painter_icon_white.svg",
-    "3ds Max": "/3Ds_3.png",
-    "Marvelous Designer": "/Marvelous-design.svg",
-    Maya: "/maya-svgrepo-com.png",
-    "Substance 3D": "/Adobe_Substance_3D_icon_white.svg",
-    Behance: "/behance-163-whitecom.png",
-    ArtStation: "/artstation-whitecom.png",
-    LinkedIn: "/linkedin-whitecom.png",
-    Mihir: "/mihir_01.png",
+  // Import useTheme hook
+  const { resolvedTheme } = useTheme();
+
+  // Get responsive styles
+  const responsiveStyles = useResponsiveStyles();
+
+  // Get the appropriate logo path based on theme and available versions
+  const getLogoPath = (software: string): string => {
+    // Default fallback
+    if (!software) return "/placeholder-logo.svg";
+
+    const softwareKey = software.replace(/\s+/g, "").toLowerCase();
+
+    // Map software names to their respective logo paths
+    switch (softwareKey) {
+      // Logos with all three versions (colored, dark, light)
+      case "unrealengine":
+        return resolvedTheme === "dark"
+          ? "/logos_darkMode/UE_darkMode.png"
+          : resolvedTheme === "light"
+          ? "/logos_lightMode/UE_lightMode.png"
+          : "/logos_darkMode/UE_darkMode.png"; // Fallback to dark mode version
+
+      case "zbrush":
+        return resolvedTheme === "dark"
+          ? "/logos_darkMode/zbrush_darkMode.png"
+          : resolvedTheme === "light"
+          ? "/logos_lightMode/Zbrush_lightMode.png"
+          : "/logos_darkMode/zbrush_darkMode.png"; // Fallback to dark mode version
+
+      case "instagram":
+        return resolvedTheme === "dark"
+          ? "/logos_darkMode/instagram_darkMode.png"
+          : resolvedTheme === "light"
+          ? "/logos_lightMode/instagram_lightMode.png"
+          : "/logos_darkMode/instagram_darkMode.png"; // Fallback to dark mode version
+
+      // Logos with colored and dark versions
+      case "blender":
+        return resolvedTheme === "dark"
+          ? "/logos_darkMode/blender_darkMode.png"
+          : "/logos_colored/blender_colored.png";
+
+      case "substancepainter":
+        return resolvedTheme === "dark"
+          ? "/logos_darkMode/Adobe_Substance_3D_Painter_icon_darkMode.svg"
+          : "/logos_colored/subpainter_colored.png";
+
+      case "behance":
+        return resolvedTheme === "dark"
+          ? "/logos_darkMode/behance_darkMode.png"
+          : "/logos_colored/behance_colored.png";
+
+      case "artstation":
+        return resolvedTheme === "dark"
+          ? "/logos_darkMode/artstation_darkMode.png"
+          : "/logos_colored/artstation_colored.png";
+
+      case "linkedin":
+        return resolvedTheme === "dark"
+          ? "/logos_darkMode/linkedin_darkMode.png"
+          : "/logos_colored/linkedin_colored.svg";
+
+      // Logos with only colored versions
+      case "3dsmax":
+        return "/logos_colored/3Ds_colored.png";
+
+      case "marvelousdesigner":
+        return "/logos_colored/Marvelous-designer__colored.svg";
+
+      case "maya":
+        return "/logos_colored/maya__colored.png";
+
+      // Logos with only dark versions
+      case "substance3d":
+        return resolvedTheme === "dark"
+          ? "/logos_darkMode/Adobe_Substance_3D_icon_darkMode.svg"
+          : "/placeholder-logo.svg";
+
+      // Default fallback
+      default:
+        console.log(`No logo found for: ${software}`);
+        return "/placeholder-logo.svg";
+    }
   };
+
+  // Using getLogoPath function directly for all software logos
 
   return (
     <motion.div
-      className="group relative h-[450px] w-full bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-xl rounded-3xl overflow-hidden border border-white/20 shadow-xl cursor-pointer"
+      className="group relative h-[400px] bg-background border border-border/20 rounded-lg overflow-hidden cursor-pointer shadow-sm hover:shadow-md transition-all duration-300"
       variants={cardVariants}
-      initial="initial"
+      initial="hidden"
+      animate="visible"
       whileHover="hover"
+      onClick={handleCardClick}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => {
         setIsHovered(false);
         setShowShareMenu(false);
       }}
-      onClick={handleCardClick}
+      style={{ animationDelay: `${index * 0.1}s` }}
     >
+      {/* Glow effect */}
+      <motion.div
+        className="absolute inset-0 bg-gradient-to-r from-primary/5 via-secondary/5 to-primary/5 opacity-0 blur-xl pointer-events-none"
+        variants={glowVariants}
+      />
       {/* Main thumbnail image */}
-      <div className="relative h-[60%] overflow-hidden">
+      <div className="relative h-[60%] overflow-hidden rounded-t-[calc(var(--radius)-1px)]">
         <Image
           src={thumbnailImage}
           alt={title}
           fill
-          className="object-cover transition-transform duration-700 group-hover:scale-110"
+          className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
           onError={(e) => {
             const target = e.target as HTMLImageElement;
             target.src = "/placeholder.svg";
           }}
         />
 
-        {/* Gradient overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+        {/* Subtle gradient overlay */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
 
         {/* Media count indicator */}
-        <div className="absolute top-4 right-4 px-3 py-1 bg-black/40 backdrop-blur-sm rounded-full text-white text-sm">
+        <div className="absolute top-4 right-4 px-2 py-1 rounded-md bg-secondary/20 text-foreground text-xs font-medium">
           {media.length} media
         </div>
 
         {/* Share Button */}
         <motion.div
-          className="absolute top-4 right-20 z-20"  // Changed from right-16 to right-20 and z-10 to z-20
+          className="absolute top-4 right-20 z-20" // Changed from right-16 to right-20 and z-10 to z-20
           variants={contentVariants}
           initial="initial"
           animate={isHovered ? "hover" : "initial"}
@@ -234,8 +398,9 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                 e.stopPropagation();
                 setShowShareMenu(!showShareMenu);
               }}
-              className="p-2 bg-black/40 backdrop-blur-sm rounded-full text-white hover:bg-black/60 transition-colors"
+              className="p-2 rounded-full bg-secondary/20 border border-secondary/30 text-foreground hover:bg-secondary/40 hover:border-secondary/50 transition-all duration-300 hover:scale-105 shadow-sm"
               title="Share Project"
+              data-share-button
             >
               <svg
                 className="w-4 h-4"
@@ -252,24 +417,24 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
               </svg>
             </button>
 
-            {/* Share Menu */}
+            {/* Share Menu - Minimalist */}
             {showShareMenu && (
               <motion.div
                 initial={{ opacity: 0, scale: 0.8, y: -10 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.8, y: -10 }}
-                className="absolute top-12 right-0 bg-black/80 backdrop-blur-md rounded-lg p-2 min-w-[200px] border border-white/20"
+                className="absolute top-12 right-0 bg-background/95 backdrop-blur-sm border border-border/20 rounded-md p-1.5 min-w-[180px] shadow-sm z-30"
               >
-                <div className="text-white text-xs font-medium mb-2 px-2">
-                  Share Project
+                <div className="text-foreground text-xs font-medium mb-1 px-2">
+                  Share
                 </div>
-                <div className="space-y-1">
+                <div className="space-y-0.5">
                   <button
                     onClick={(e) => handleShare("whatsapp", e)}
-                    className="w-full flex items-center gap-3 px-3 py-2 text-white hover:bg-white/10 rounded-md transition-colors text-sm"
+                    className="w-full flex items-center gap-2 px-2 py-1.5 text-foreground hover:bg-secondary/20 rounded-sm transition-all duration-150 text-xs"
                   >
                     <svg
-                      className="w-4 h-4 text-green-400"
+                      className="w-3.5 h-3.5 text-green-500 dark:text-green-400"
                       fill="currentColor"
                       viewBox="0 0 24 24"
                     >
@@ -279,10 +444,10 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                   </button>
                   <button
                     onClick={(e) => handleShare("linkedin", e)}
-                    className="w-full flex items-center gap-3 px-3 py-2 text-white hover:bg-white/10 rounded-md transition-colors text-sm"
+                    className="w-full flex items-center gap-2 px-2 py-1.5 text-foreground hover:bg-secondary/20 rounded-sm transition-all duration-150 text-xs"
                   >
                     <svg
-                      className="w-4 h-4 text-blue-400"
+                      className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400"
                       fill="currentColor"
                       viewBox="0 0 24 24"
                     >
@@ -292,10 +457,10 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                   </button>
                   <button
                     onClick={(e) => handleShare("twitter", e)}
-                    className="w-full flex items-center gap-3 px-3 py-2 text-white hover:bg-white/10 rounded-md transition-colors text-sm"
+                    className="w-full flex items-center gap-2 px-2 py-1.5 text-foreground hover:bg-secondary/20 rounded-sm transition-all duration-150 text-xs"
                   >
                     <svg
-                      className="w-4 h-4 text-blue-300"
+                      className="w-3.5 h-3.5 text-blue-300"
                       fill="currentColor"
                       viewBox="0 0 24 24"
                     >
@@ -305,10 +470,10 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                   </button>
                   <button
                     onClick={(e) => handleShare("facebook", e)}
-                    className="w-full flex items-center gap-3 px-3 py-2 text-white hover:bg-white/10 rounded-md transition-colors text-sm"
+                    className="w-full flex items-center gap-2 px-2 py-1.5 text-foreground hover:bg-secondary/20 rounded-sm transition-all duration-150 text-xs"
                   >
                     <svg
-                      className="w-4 h-4 text-blue-500"
+                      className="w-3.5 h-3.5 text-blue-500"
                       fill="currentColor"
                       viewBox="0 0 24 24"
                     >
@@ -318,10 +483,10 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                   </button>
                   <button
                     onClick={(e) => handleShare("telegram", e)}
-                    className="w-full flex items-center gap-3 px-3 py-2 text-white hover:bg-white/10 rounded-md transition-colors text-sm"
+                    className="w-full flex items-center gap-2 px-2 py-1.5 text-foreground hover:bg-secondary/20 rounded-sm transition-all duration-150 text-xs"
                   >
                     <svg
-                      className="w-4 h-4 text-blue-400"
+                      className="w-3.5 h-3.5 text-blue-400"
                       fill="currentColor"
                       viewBox="0 0 24 24"
                     >
@@ -331,10 +496,10 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                   </button>
                   <button
                     onClick={(e) => handleShare("copy", e)}
-                    className="w-full flex items-center gap-3 px-3 py-2 text-white hover:bg-white/10 rounded-md transition-colors text-sm"
+                    className="w-full flex items-center gap-2 px-2 py-1.5 text-foreground hover:bg-secondary/20 rounded-sm transition-all duration-150 text-xs"
                   >
                     <svg
-                      className="w-4 h-4 text-gray-300"
+                      className="w-3.5 h-3.5 text-gray-300"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
@@ -361,7 +526,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
               (cat, i) => (
                 <span
                   key={i}
-                  className="px-2 py-1 text-xs font-medium rounded-full bg-white/20 text-white backdrop-blur-sm border border-white/30"
+                  className="px-2 py-1 text-xs font-medium rounded-full bg-secondary/20 border border-secondary/30 text-foreground shadow-sm"
                 >
                   {cat}
                 </span>
@@ -382,7 +547,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
             {media.slice(1, 4).map((item, idx) => (
               <div
                 key={idx}
-                className="flex-shrink-0 w-16 h-12 bg-white/20 rounded-lg overflow-hidden cursor-pointer hover:bg-white/30 transition-colors relative"
+                className="flex-shrink-0 w-16 h-12 bg-secondary/20 border border-secondary/30 rounded-lg overflow-hidden cursor-pointer hover:bg-secondary/40 hover:border-secondary/50 transition-colors relative shadow-sm"
                 onClick={handleThumbnailClick}
               >
                 {item.type === "image" ? (
@@ -399,7 +564,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                 ) : (
                   <div className="w-full h-full flex items-center justify-center">
                     <svg
-                      className="w-4 h-4 text-white"
+                      className="w-4 h-4 text-foreground"
                       fill="currentColor"
                       viewBox="0 0 24 24"
                     >
@@ -410,7 +575,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
               </div>
             ))}
             {media.length > 4 && (
-              <div className="flex-shrink-0 w-16 h-12 bg-white/20 rounded-lg flex items-center justify-center text-white text-xs">
+              <div className="flex-shrink-0 w-16 h-12 bg-secondary/20 border border-secondary/30 rounded-lg flex items-center justify-center text-foreground text-xs font-medium shadow-sm">
                 +{media.length - 4}
               </div>
             )}
@@ -418,66 +583,78 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
         )}
       </div>
 
-      {/* Content section */}
-      <div className="relative h-[40%] p-6 flex flex-col justify-between">
+      {/* Content section - Minimalist */}
+      <div
+        className={`relative h-[40%] ${responsiveStyles.padding} flex flex-col justify-between`}
+      >
         <div>
-          <h3 className="text-xl font-bold text-white mb-2 group-hover:text-purple-200 transition-colors line-clamp-2">
+          <h3
+            className={`${responsiveStyles.titleFontSize} font-medium text-foreground mb-1.5 line-clamp-2`}
+          >
             {title}
           </h3>
-          <p className="text-gray-300 text-sm line-clamp-3 leading-relaxed">
+          <p
+            className={`text-muted-foreground ${responsiveStyles.descriptionFontSize} line-clamp-3 leading-relaxed`}
+          >
             {description}
           </p>
         </div>
 
-        {/* Software badges */}
+        {/* Software badges - Minimalist */}
         {software.length > 0 && (
-          <div className="flex flex-wrap gap-2 mt-4">
-            {software.slice(0, 4).map((soft, i) => (
-              <div
-                key={i}
-                className="flex items-center gap-1 px-2 py-1 text-xs rounded-full bg-white/10 text-white/80 backdrop-blur-sm border border-white/20"
-              >
-                {softwareLogos[soft] && (
-                  <Image
-                    src={softwareLogos[soft]}
-                    alt={soft}
-                    width={14}
-                    height={14}
-                    className="object-contain"
-                  />
-                )}
-                <span>{soft}</span>
-              </div>
-            ))}
-            {software.length > 4 && (
-              <div className="flex items-center justify-center px-2 py-1 text-xs rounded-full bg-white/10 text-white/60 backdrop-blur-sm border border-white/20">
-                +{software.length - 4}
+          <div className="flex flex-wrap gap-1.5 mt-3">
+            {software
+              .slice(0, responsiveStyles.maxSoftwareItems)
+              .map((soft, i) => (
+                <div
+                  key={i}
+                  className="flex items-center gap-0.5 px-1.5 py-0.5 text-xs rounded-md bg-secondary/10 text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  <div className="rounded-full">
+                    <Image
+                      src={getLogoPath(soft)}
+                      alt={soft}
+                      width={12}
+                      height={12}
+                      className="object-contain"
+                      onError={(e) => {
+                        const target = e.target as HTMLImageElement;
+                        target.src = "/placeholder-logo.svg";
+                      }}
+                    />
+                  </div>
+                  <span>{soft}</span>
+                </div>
+              ))}
+            {software.length > responsiveStyles.maxSoftwareItems && (
+              <div className="flex items-center px-1.5 py-0.5 text-xs rounded-md bg-secondary/10 text-muted-foreground">
+                +{software.length - responsiveStyles.maxSoftwareItems}
               </div>
             )}
           </div>
         )}
 
-        {/* Hover effect indicators */}
+        {/* Subtle hover effect */}
         <motion.div
-          className="absolute inset-0 bg-gradient-to-t from-purple-600/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
+          className="absolute inset-0 bg-gradient-to-t from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
           variants={contentVariants}
           initial="initial"
           animate={isHovered ? "hover" : "initial"}
         />
       </div>
 
-      {/* Click to view indicator */}
+      {/* Click to view indicator - Minimalist */}
       <motion.div
-        className="absolute bottom-4 right-4 text-white/60 text-xs opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+        className="absolute bottom-3 right-3 text-foreground/70 text-xs opacity-0 group-hover:opacity-100 transition-opacity duration-300"
         variants={contentVariants}
         initial="initial"
         animate={isHovered ? "hover" : "initial"}
       >
-        Click to view project
+        View details
       </motion.div>
 
-      {/* Glow effect */}
-      <div className="absolute -inset-1 bg-gradient-to-r from-purple-600/50 to-blue-600/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-lg -z-10" />
+      {/* Subtle border highlight effect */}
+      <div className="absolute inset-0 border border-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-lg -z-10" />
     </motion.div>
   );
 };

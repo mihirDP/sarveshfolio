@@ -4,8 +4,7 @@ import ProjectCarousel from "@/components/ProjectCarousal";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
+import { useTheme } from "next-themes";
 import {
   ArrowRight,
   Award,
@@ -15,6 +14,9 @@ import {
   MapPin,
   Play,
   Target,
+  Grid,
+  Layers,
+  Sparkles,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -23,6 +25,55 @@ import { useEffect, useState } from "react";
 export default function Portfolio() {
   const [open, setOpen] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
+  const { resolvedTheme } = useTheme();
+
+  // Function to get the appropriate logo path based on the current theme
+  const getLogoPath = (software) => {
+    const theme = resolvedTheme || "dark";
+
+    if (theme === "dark") {
+      // Dark mode logos
+      switch (software) {
+        case "Blender":
+          return "/logos_darkMode/blender_darkMode.png";
+        case "Maya":
+          return "/logos_colored/maya__colored.png";
+        case "ZBrush":
+          return "/logos_darkMode/zbrush_darkMode.png";
+        case "Substance Painter":
+          return "/logos_darkMode/Adobe_Substance_3D_Painter_icon_darkMode.svg";
+        case "Unreal Engine":
+          return "/logos_darkMode/UE_darkMode.png";
+        case "Marvelous Designer":
+          return "/logos_colored/Marvelous-designer__colored.svg";
+        case "3DS Max":
+          return "/logos_colored/3Ds_colored.png";
+        default:
+          return "/placeholder-logo.svg";
+      }
+    } else {
+      // Light mode logos
+      switch (software) {
+        case "Unreal Engine":
+          return "/logos_lightMode/UE_lightMode.png";
+        case "ZBrush":
+          return "/logos_lightMode/Zbrush_lightMode.png";
+        // For others, fallback to colored or dark mode if light mode isn't available
+        case "Blender":
+          return "/logos_colored/blender_colored.png";
+        case "Maya":
+          return "/logos_colored/maya__colored.png";
+        case "Substance Painter":
+          return "/logos_colored/subpainter_colored.png";
+        case "Marvelous Designer":
+          return "/logos_colored/Marvelous-designer__colored.svg";
+        case "3DS Max":
+          return "/logos_colored/3Ds_colored.png";
+        default:
+          return "/placeholder-logo.svg";
+      }
+    }
+  };
 
   useEffect(() => {
     // Trigger animations after component mounts
@@ -37,137 +88,142 @@ export default function Portfolio() {
     <>
       <div className={isLoaded ? "loaded" : ""}>
         <Navbar />
-        <div className="min-h-screen bg-animated-gradient">
+        <div className="min-h-screen bg-background">
           {/* Hero Section */}
           <section className="relative min-h-screen flex items-center justify-center overflow-hidden px-4 sm:px-6 lg:px-8">
-            {/* Background video */}
-            <div className="absolute inset-0">
-              <video
-                autoPlay
-                muted
-                loop
-                playsInline
-                className="w-full h-full object-cover"
-                onLoadedData={() => {
-                  // Trigger animations after video loads
-                  setTimeout(() => {
-                    setIsLoaded(true);
-                  }, 1000); // 1 second delay after video loads
-                }}
-              >
-                <source src="/Project_Media/Videos/LS_Slow-Track-Shot.mp4" type="video/mp4" />
-                Your browser does not support the video tag.
-              </video>
-              {/* Overlay for better text readability */}
-              <div className="absolute inset-0 bg-black/40"></div>
-              {/* Optional: Keep some blur effect over video */}
-              <div className="absolute inset-0 bg-gradient-to-r from-pink-500/10 to-purple-500/10 backdrop-blur-sm"></div>
-            </div>
-          
+            {/* Background pattern */}
+            <div className="absolute inset-0 bg-grid-pattern opacity-20 dark:opacity-30"></div>
+
+            {/* Subtle gradient overlay */}
+            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-background/80 to-background"></div>
+
+            {/* Decorative elements */}
+            <div className="absolute top-20 left-10 w-64 h-64 rounded-full bg-primary/10 dark:bg-primary/5 blur-3xl"></div>
+            <div className="absolute bottom-20 right-10 w-80 h-80 rounded-full bg-secondary/10 dark:bg-secondary/5 blur-3xl"></div>
+
             <div className="container mx-auto relative z-10 max-w-7xl">
               {/* Desktop Layout: 3-column grid */}
-              <div className="hidden lg:grid lg:grid-cols-[1fr_24px_1fr] items-center gap-8 xl:gap-12">
+              <div className="hidden lg:grid lg:grid-cols-[1fr_1fr] items-center gap-12 xl:gap-16">
                 {/* Left Column: Content */}
-                <div className="space-y-6 text-left">
+                <div className="space-y-8 text-left">
+                  <div className="inline-block px-3 py-1 rounded-full bg-primary/10 dark:bg-primary/20 border border-primary/20 text-primary text-sm font-medium mb-2 shadow-sm">
+                    3D Artist & Designer
+                  </div>
+
                   <h1
-                    className={`text-3xl xl:text-5xl 2xl:text-6xl font-bold text-white leading-tight animate-on-load ${
-                      isLoaded ? "animate-slide-in-left animate-delay-300" : ""
+                    className={`text-4xl xl:text-5xl 2xl:text-6xl font-bold text-foreground leading-tight tracking-tight animate-on-load ${
+                      isLoaded ? "animate-fade-in-up animate-delay-300" : ""
                     }`}
                   >
-                    I create{" "}
-                    <span className="bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
-                      3D worlds
-                    </span>
-                    , assets, and animations.
+                    I create <span className="text-primary">3D worlds</span>,
+                    assets, and animations.
                   </h1>
+
                   <p
-                    className={`text-lg xl:text-xl text-gray-300 max-w-2xl animate-on-load ${
-                      isLoaded ? "animate-slide-in-left animate-delay-500" : ""
+                    className={`text-lg xl:text-xl text-muted-foreground max-w-xl animate-on-load ${
+                      isLoaded ? "animate-fade-in-up animate-delay-500" : ""
                     }`}
                   >
-                    Bringing imagination to life through 3D design, modeling,
-                    and animation.
+                    Bringing imagination to life through clean, detailed 3D
+                    design, modeling, and animation with a focus on precision
+                    and visual storytelling.
                   </p>
 
                   <div
-                    className={`animate-on-load ${
-                      isLoaded ? "animate-slide-in-left animate-delay-700" : ""
+                    className={`flex items-center gap-4 animate-on-load ${
+                      isLoaded ? "animate-fade-in-up animate-delay-700" : ""
                     }`}
                   >
                     <Button
                       size="lg"
                       onClick={() => (window.location.href = "/projects")}
-                      className="bg-gradient-to-r from-cyan-500 to-purple-500 hover:from-cyan-600 hover:to-purple-600 text-white border-0 group text-base px-6 py-3"
+                      className="bg-primary hover:bg-primary/90 text-primary-foreground border-0 group text-base px-6 py-3 rounded-lg shadow-[0_4px_12px_rgba(0,0,0,0.08)] dark:shadow-[0_4px_12px_rgba(0,0,0,0.2)] hover:shadow-[0_6px_16px_rgba(0,0,0,0.12)] dark:hover:shadow-[0_6px_16px_rgba(0,0,0,0.3)]"
                     >
-                      Explore My Work
+                      View Projects
                       <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
                     </Button>
-                  </div>
-                </div>
 
-                {/* Middle Column: Divider */}
-                <div
-                  className={`h-80 xl:h-96 w-px bg-white/20 mx-auto animate-on-load ${
-                    isLoaded ? "animate-fade-in animate-delay-600" : ""
-                  }`}
-                />
-
-                {/* Right Column: Image + Socials */}
-                <div className="flex flex-col items-center space-y-6">
-                  {/* Profile Image */}
-                  <div
-                    className={`relative w-64 h-64 xl:w-80 xl:h-80 animate-on-load ${
-                      isLoaded ? "animate-scale-in animate-delay-400" : ""
-                    }`}
-                  >
-                    <div className="absolute inset-0 rounded-full bg-gradient-to-r from-cyan-400 to-purple-400 blur-[80px] scale-125 opacity-80 animate-blob z-0"></div>
-                    <div className="relative w-full h-full overflow-hidden border border-white/20 backdrop-blur-sm bg-white/10 rounded-full z-10">
-                      <Image
-                        src="/mihir_01.png"
-                        alt="Professional Portrait"
-                        fill
-                        className="object-cover transition-transform duration-1000 ease-in-out hover:scale-110"
-                      />
-                    </div>
+                    <Link
+                      href="/contact"
+                      className="text-foreground/80 hover:text-foreground transition-colors"
+                    >
+                      Contact Me
+                    </Link>
                   </div>
 
-                  {/* Social Icons */}
-                  <div className="flex flex-col space-y-3 xl:flex-row xl:space-y-0 xl:space-x-4">
+                  {/* Social Icons - Moved to left column */}
+                  <div className="flex items-center space-x-4 pt-4">
                     {[
                       {
                         name: "LinkedIn",
                         href: "https://www.linkedin.com/in/mihir-patil-765806198/",
-                        logo: "/linkedin-whitecom.png",
+                        logoDark: "/logos_darkMode/linkedin_darkMode.png",
+                        logoLight: "/logos_colored/linkedin_colored.svg",
                       },
                       {
                         name: "ArtStation",
                         href: "https://www.artstation.com/themihirpatil11",
-                        logo: "/artstation-whitecom.png",
+                        logoDark: "/logos_darkMode/artstation_darkMode.png",
+                        logoLight: "/logos_colored/artstation_colored.png",
                       },
                       {
                         name: "Behance",
                         href: "https://www.behance.net/mihirpatil8",
-                        logo: "/behance-163-whitecom.png",
+                        logoDark: "/logos_darkMode/behance_darkMode.png",
+                        logoLight: "/logos_colored/behance_colored.png",
                       },
                     ].map((social, index) => (
                       <Link
                         key={index}
                         href={social.href}
-                        className={`px-4 py-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-full text-white hover:bg-white/20 hover:scale-105 transition-all duration-300 flex items-center space-x-2 animate-on-load ${
-                          isLoaded ? "animate-slide-in-right" : ""
+                        className={`p-2 rounded-full bg-secondary/30 dark:bg-secondary/40 hover:bg-secondary/50 dark:hover:bg-secondary/60 shadow-sm hover:shadow-md transition-all duration-300 flex items-center justify-center animate-on-load ${
+                          isLoaded ? "animate-fade-in-up" : ""
                         }`}
                         style={{ animationDelay: `${0.8 + index * 0.1}s` }}
+                        aria-label={social.name}
                       >
-                        <Image
-                          src={social.logo}
-                          alt={social.name}
-                          width={20}
-                          height={20}
-                          className="object-contain"
-                        />
-                        <span className="text-sm">{social.name}</span>
+                        <div className="bg-white dark:bg-gray-800 rounded-full p-1">
+                          <Image
+                            src={
+                              resolvedTheme === "dark"
+                                ? social.logoDark
+                                : social.logoLight
+                            }
+                            alt={social.name}
+                            width={20}
+                            height={20}
+                            className="object-contain"
+                          />
+                        </div>
                       </Link>
                     ))}
+                  </div>
+                </div>
+
+                {/* Right Column: Image */}
+                <div className="relative">
+                  <div className="absolute -inset-0.5 bg-gradient-to-r from-primary/20 to-secondary/20 dark:from-primary/10 dark:to-secondary/10 rounded-2xl blur opacity-70 dark:opacity-50"></div>
+                  <div className="relative overflow-hidden rounded-2xl border border-border/40 bg-card/30 p-2 shadow-[0_4px_16px_rgba(0,0,0,0.06)] dark:shadow-[0_4px_16px_rgba(0,0,0,0.15)]">
+                    <div className="aspect-[4/3] w-full overflow-hidden rounded-xl">
+                      <Image
+                        src="/mihir_01.png"
+                        alt="Professional Portrait"
+                        fill
+                        className="object-cover transition-all duration-500 ease-out hover:scale-105"
+                      />
+                    </div>
+
+                    {/* Image overlay with stats */}
+                    <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
+                      <div className="px-3 py-1.5 rounded-lg bg-background/90 dark:bg-background/80 backdrop-blur-sm text-xs font-medium border border-border/40 shadow-sm">
+                        3D Artist | Graphic Designer
+                      </div>
+
+                      <div className="px-3 py-1.5 rounded-lg bg-background/90 dark:bg-background/80 backdrop-blur-sm text-xs font-medium border border-border/40 flex items-center gap-1.5 shadow-sm">
+                        <Sparkles className="h-3.5 w-3.5 text-primary" />
+                        Works at Foodett
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -175,95 +231,129 @@ export default function Portfolio() {
               {/* Mobile & Tablet Layout: stacked content */}
               <div className="lg:hidden flex flex-col items-center space-y-8 sm:space-y-12 text-center">
                 {/* Profile Image */}
-                <div
-                  className={`relative w-48 h-48 sm:w-64 sm:h-64 md:w-72 md:h-72 animate-on-load ${
-                    isLoaded ? "animate-scale-in animate-delay-200" : ""
-                  }`}
-                >
-                  <div className="absolute inset-0 rounded-full bg-gradient-to-r from-cyan-400 to-purple-400 blur-[60px] sm:blur-[80px] scale-125 opacity-80 animate-blob z-0"></div>
-                  <div className="relative w-full h-full overflow-hidden border border-white/20 backdrop-blur-sm bg-white/10 rounded-full z-10">
-                    <Image
-                      src="/mihir_01.png"
-                      alt="Professional Portrait"
-                      fill
-                      className="object-cover transition-transform duration-1000 ease-in-out hover:scale-110"
-                    />
+                <div className="relative w-full max-w-sm mx-auto">
+                  <div className="absolute -inset-0.5 bg-gradient-to-r from-primary/20 to-secondary/20 dark:from-primary/10 dark:to-secondary/10 rounded-2xl blur opacity-70 dark:opacity-50"></div>
+                  <div className="relative overflow-hidden rounded-2xl border border-border/40 bg-card/30 p-2 shadow-[0_4px_16px_rgba(0,0,0,0.06)] dark:shadow-[0_4px_16px_rgba(0,0,0,0.15)]">
+                    <div
+                      className={`aspect-[4/3] w-full overflow-hidden rounded-xl animate-on-load ${
+                        isLoaded ? "animate-fade-in-up animate-delay-400" : ""
+                      }`}
+                    >
+                      <Image
+                        src="/mihir_01.png"
+                        alt="Professional Portrait"
+                        width={400}
+                        height={300}
+                        className="object-cover w-full h-full transition-all duration-500 ease-out hover:scale-105"
+                      />
+                    </div>
+
+                    {/* Image overlay with stats */}
+                    <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
+                      <div className="px-3 py-1.5 rounded-lg bg-background/90 dark:bg-background/80 backdrop-blur-sm text-xs font-medium border border-border/40 shadow-sm">
+                        3D Artist
+                      </div>
+
+                      <div className="px-3 py-1.5 rounded-lg bg-background/90 dark:bg-background/80 backdrop-blur-sm text-xs font-medium border border-border/40 flex items-center gap-1.5 shadow-sm">
+                        <Sparkles className="h-3.5 w-3.5 text-primary" />
+                        Available for work
+                      </div>
+                    </div>
                   </div>
                 </div>
 
                 {/* Content */}
                 <div className="space-y-6 max-w-4xl">
+                  <div className="inline-block px-3 py-1 rounded-full bg-primary/10 dark:bg-primary/20 border border-primary/20 text-primary text-sm font-medium shadow-sm">
+                    3D Artist & Designer
+                  </div>
+
                   <h1
-                    className={`text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight animate-on-load ${
-                      isLoaded ? "animate-fade-in-up animate-delay-400" : ""
+                    className={`text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-foreground leading-tight tracking-tight animate-on-load ${
+                      isLoaded ? "animate-fade-in-up animate-delay-300" : ""
                     }`}
                   >
-                    I create{" "}
-                    <span className="bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
-                      3D worlds
-                    </span>
-                    , assets, and animations.
+                    I create <span className="text-primary">3D worlds</span>,
+                    assets, and animations.
                   </h1>
+
                   <p
-                    className={`text-base sm:text-lg md:text-xl text-gray-300 animate-on-load px-4 ${
-                      isLoaded ? "animate-fade-in-up animate-delay-600" : ""
+                    className={`text-base sm:text-lg md:text-xl text-muted-foreground animate-on-load px-4 ${
+                      isLoaded ? "animate-fade-in-up animate-delay-500" : ""
                     }`}
                   >
-                    Bringing imagination to life through 3D design, modeling,
-                    and animation.
+                    Bringing imagination to life through clean, detailed 3D
+                    design, modeling, and animation with a focus on precision
+                    and visual storytelling.
                   </p>
 
                   <div
-                    className={`animate-on-load ${
-                      isLoaded ? "animate-fade-in-up animate-delay-800" : ""
+                    className={`flex flex-col sm:flex-row items-center justify-center gap-4 animate-on-load ${
+                      isLoaded ? "animate-fade-in-up animate-delay-700" : ""
                     }`}
                   >
                     <Button
                       size="lg"
                       onClick={() => (window.location.href = "/projects")}
-                      className="bg-gradient-to-r from-cyan-500 to-purple-500 hover:from-cyan-600 hover:to-purple-600 text-white border-0 group text-base px-6 py-3"
+                      className="bg-primary hover:bg-primary/90 text-primary-foreground border-0 group text-base px-6 py-3 rounded-lg shadow-[0_4px_12px_rgba(0,0,0,0.08)] dark:shadow-[0_4px_12px_rgba(0,0,0,0.2)] hover:shadow-[0_6px_16px_rgba(0,0,0,0.12)] dark:hover:shadow-[0_6px_16px_rgba(0,0,0,0.3)] w-full sm:w-auto"
                     >
-                      Explore My Work
+                      View Projects
                       <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
                     </Button>
+
+                    <Link
+                      href="/contact"
+                      className="text-foreground/80 hover:text-foreground transition-colors w-full sm:w-auto text-center sm:text-left py-2"
+                    >
+                      Contact Me
+                    </Link>
                   </div>
                 </div>
 
                 {/* Social Icons */}
-                <div className="flex flex-col sm:flex-row justify-center space-y-3 sm:space-y-0 sm:space-x-4 px-4">
+                <div className="flex space-x-4">
                   {[
                     {
                       name: "LinkedIn",
                       href: "https://www.linkedin.com/in/mihir-patil-765806198/",
-                      logo: "/linkedin-whitecom.png",
+                      logoDark: "/logos_darkMode/linkedin_darkMode.png",
+                      logoLight: "/logos_lightMode/linkedin_lightMode.png",
                     },
                     {
                       name: "ArtStation",
                       href: "https://www.artstation.com/themihirpatil11",
-                      logo: "/artstation-whitecom.png",
+                      logoDark: "/logos_darkMode/artstation_darkMode.png",
+                      logoLight: "/logos_lightMode/artstation_lightMode.png",
                     },
                     {
                       name: "Behance",
                       href: "https://www.behance.net/mihirpatil8",
-                      logo: "/behance-163-whitecom.png",
+                      logoDark: "/logos_darkMode/behance_darkMode.png",
+                      logoLight: "/logos_lightMode/behance_lightMode.png",
                     },
                   ].map((social, index) => (
                     <Link
                       key={index}
                       href={social.href}
-                      className={`px-4 py-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-full text-white hover:bg-white/20 hover:scale-105 transition-all duration-300 flex items-center justify-center space-x-2 animate-on-load ${
+                      className={`p-2 rounded-full bg-secondary/30 dark:bg-secondary/40 hover:bg-secondary/50 dark:hover:bg-secondary/60 shadow-sm hover:shadow-md transition-all duration-300 flex items-center justify-center animate-on-load ${
                         isLoaded ? "animate-fade-in-up" : ""
                       }`}
-                      style={{ animationDelay: `${1.0 + index * 0.1}s` }}
+                      style={{ animationDelay: `${0.8 + index * 0.1}s` }}
+                      aria-label={social.name}
                     >
-                      <Image
-                        src={social.logo}
-                        alt={social.name}
-                        width={20}
-                        height={20}
-                        className="object-contain"
-                      />
-                      <span className="text-sm">{social.name}</span>
+                      <div className="bg-white dark:bg-gray-800 rounded-full p-1">
+                        <Image
+                          src={
+                            resolvedTheme === "dark"
+                              ? social.logoDark
+                              : social.logoLight
+                          }
+                          alt={social.name}
+                          width={20}
+                          height={20}
+                          className="object-contain"
+                        />
+                      </div>
                     </Link>
                   ))}
                 </div>
@@ -272,50 +362,75 @@ export default function Portfolio() {
           </section>
 
           {/* Expertise Cards */}
-          <section className="py-16 sm:py-20 relative px-4 sm:px-6 lg:px-8">
-            <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-[300px] sm:w-[400px] md:w-[500px] origin-bottom scale-y-50 border-b border-white/50" />
+          <section className="py-16 md:py-24 bg-background">
+            <div className="container mx-auto px-4 max-w-7xl">
+              <div className="flex flex-col items-center mb-12">
+                <div
+                  className={`inline-block px-3 py-1 rounded-full bg-primary/10 dark:bg-primary/20 border border-primary/20 text-primary text-sm font-medium mb-4 shadow-sm animate-on-load ${
+                    isLoaded ? "animate-fade-in-up animate-delay-100" : ""
+                  }`}
+                >
+                  What I Do
+                </div>
 
-            <div className="container mx-auto">
+                <h2
+                  className={`text-3xl md:text-4xl font-bold text-foreground mb-4 text-center animate-on-load ${
+                    isLoaded ? "animate-fade-in-up animate-delay-200" : ""
+                  }`}
+                >
+                  My <span className="text-primary">Expertise</span>
+                </h2>
+
+                <p
+                  className={`text-muted-foreground text-center max-w-2xl animate-on-load ${
+                    isLoaded ? "animate-fade-in-up animate-delay-300" : ""
+                  }`}
+                >
+                  Specialized skills in creating detailed 3D assets and
+                  environments with a focus on realism and visual storytelling
+                </p>
+              </div>
+
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 max-w-7xl mx-auto">
                 {[
                   {
-                    icon: <MapPin className="h-6 w-6 sm:h-8 sm:w-8" />,
+                    icon: <MapPin className="h-6 w-6" />,
                     title: "3D Environment",
                     description:
                       "Creating immersive worlds and believable atmospheric environments",
                   },
                   {
-                    icon: <Cube className="h-6 w-6 sm:h-8 sm:w-8" />,
+                    icon: <Cube className="h-6 w-6" />,
                     title: "3D Modeling",
                     description:
                       "Crafting detailed assets and props with precision",
                   },
                   {
-                    icon: <Play className="h-6 w-6 sm:h-8 sm:w-8" />,
+                    icon: <Play className="h-6 w-6" />,
                     title: "Animation",
                     description: "Bringing static models to life",
                   },
                   {
-                    icon: <Play className="h-6 w-6 sm:h-8 sm:w-8" />,
+                    icon: <Grid className="h-6 w-6" />,
                     title: "Digital Sculpting",
                     description: "Sculpting sculptures; even humans!",
                   },
                 ].map((item, index) => (
                   <Card
                     key={index}
-                    className={`bg-white/10 backdrop-blur-md border-white/20 hover:bg-white/15 transition-all duration-300 group animate-on-load ${
+                    className={`border border-primary/20 bg-gray-200  dark:bg-gray-800 hover:bg-card/50 hover:border-primary/30 hover:shadow-[0_8px_16px_rgba(0,0,0,0.08)] dark:hover:shadow-[0_8px_16px_rgba(0,0,0,0.2)] transition-all duration-300 animate-on-load ${
                       isLoaded ? "animate-fade-in-up" : ""
                     }`}
-                    style={{ animationDelay: `${1.2 + index * 0.2}s` }}
+                    style={{ animationDelay: `${0.4 + index * 0.1}s` }}
                   >
-                    <CardContent className="p-6 sm:p-8 text-center space-y-3 sm:space-y-4">
-                      <div className="text-cyan-400 group-hover:text-purple-400 transition-colors mx-auto w-fit">
-                        {item.icon}
+                    <CardContent className="p-6 flex flex-col space-y-4">
+                      <div className="p-2.5 rounded-lg bg-primary/10 dark:bg-primary/20 border border-primary/20 w-fit shadow-sm">
+                        <div className="text-primary">{item.icon}</div>
                       </div>
-                      <h3 className="text-lg sm:text-xl font-semibold text-white">
+                      <h3 className="text-xl font-semibold text-foreground">
                         {item.title}
                       </h3>
-                      <p className="text-sm sm:text-base text-gray-300">
+                      <p className="text-muted-foreground font-medium">
                         {item.description}
                       </p>
                     </CardContent>
@@ -326,45 +441,67 @@ export default function Portfolio() {
           </section>
 
           {/* Software & Tools */}
-          <section className="py-16 sm:py-20 bg-black/20 px-4 sm:px-6 lg:px-8">
-            <div className="container mx-auto">
-              <h2
-                className={`text-2xl sm:text-3xl md:text-4xl font-bold text-white text-center mb-8 sm:mb-12 animate-on-load ${
-                  isLoaded ? "animate-fade-in-up animate-delay-1000" : ""
-                }`}
-              >
-                Software & Tools
-              </h2>
+          <section className="py-16 md:py-24 bg-background/50 dark:bg-background/30">
+            <div className="container mx-auto px-4 max-w-7xl">
+              <div className="flex flex-col items-center mb-12">
+                <div
+                  className={`inline-block px-3 py-1 rounded-full bg-secondary/20 border border-secondary text-primary text-sm font-medium mb-4 shadow-sm animate-on-load ${
+                    isLoaded ? "animate-fade-in-up animate-delay-100" : ""
+                  }`}
+                >
+                  My Toolkit
+                </div>
+
+                <h2
+                  className={`text-3xl md:text-4xl font-bold text-foreground mb-4 text-center animate-on-load ${
+                    isLoaded ? "animate-fade-in-up animate-delay-200" : ""
+                  }`}
+                >
+                  Software & <span className="text-primary">Tools</span>
+                </h2>
+
+                <p
+                  className={`text-muted-foreground text-center max-w-2xl animate-on-load ${
+                    isLoaded ? "animate-fade-in-up animate-delay-300" : ""
+                  }`}
+                >
+                  Professional software I use to bring creative visions to life
+                </p>
+              </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-7 gap-4 sm:gap-6 max-w-6xl mx-auto">
                 {[
-                  { name: "Blender", logo: "blender-whitecom.png" },
-                  { name: "Maya", logo: "maya-svgrepo-com.png" },
-                  { name: "ZBrush", logo: "zbrushwhite.png" },
-                  { name: "Substance Painter", logo: "subpainter.png" },
-                  { name: "Unreal Engine", logo: "UEWhite.png" },
-                  { name: "Marvelous Designer", logo: "Marvelous-design.svg" },
-                  { name: "3DS Max", logo: "3Ds_3.png" },
+                  { name: "Blender" },
+                  { name: "Maya" },
+                  { name: "ZBrush" },
+                  { name: "Substance Painter" },
+                  { name: "Unreal Engine" },
+                  { name: "Marvelous Designer" },
+                  { name: "3DS Max" },
                 ].map((tool, index) => (
                   <div
                     key={index}
-                    className={`bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-4 sm:p-6 hover:bg-white/20 hover:scale-105 transition-all duration-300 group cursor-pointer animate-on-load ${
-                      isLoaded ? "animate-scale-in" : ""
+                    className={`group relative flex flex-col items-center space-y-3 animate-on-load ${
+                      isLoaded ? "animate-fade-in-up" : ""
                     }`}
-                    style={{ animationDelay: `${1.2 + index * 0.1}s` }}
+                    style={{ animationDelay: `${0.4 + index * 0.1}s` }}
                   >
-                    <div className="w-10 h-10 sm:w-12 sm:h-12 md:w-16 md:h-16 mx-auto mb-2 sm:mb-3 flex items-center justify-center">
+                    <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl bg-white dark:bg-gray-800 border border-border/40 flex items-center justify-center p-4 group-hover:border-secondary/40 group-hover:shadow-[0_4px_12px_rgba(0,0,0,0.08)] dark:group-hover:shadow-[0_4px_12px_rgba(0,0,0,0.2)] transition-all duration-300">
                       <Image
-                        src={tool.logo}
+                        src={getLogoPath(tool.name)}
                         alt={tool.name}
                         width={48}
                         height={48}
                         className="object-contain max-w-full max-h-full"
+                        onError={(e) => {
+                          const target = e.target as HTMLImageElement;
+                          target.src = "/placeholder-logo.svg";
+                        }}
                       />
                     </div>
-                    <p className="text-white text-xs sm:text-sm font-medium text-center group-hover:text-cyan-300 transition-colors">
+                    <span className="text-foreground font-medium text-sm">
                       {tool.name}
-                    </p>
+                    </span>
                   </div>
                 ))}
               </div>
@@ -372,27 +509,49 @@ export default function Portfolio() {
           </section>
 
           {/* About Me */}
-          <section className="py-16 sm:py-20 bg-black/20 px-4 sm:px-6 lg:px-8">
-            <div className="h-px w-[300px] sm:w-[400px] md:w-[500px] bg-white/20 backdrop-blur-sm mb-12 sm:mb-20 mx-auto" />
+          <section className="py-16 sm:py-20 bg-background/50 dark:bg-background/30 px-4 sm:px-6 lg:px-8">
+            <div className="h-px w-[300px] sm:w-[400px] md:w-[500px] bg-primary/20 dark:bg-primary/30 backdrop-blur-sm mb-12 sm:mb-20 mx-auto" />
             <div className="container mx-auto">
-              <h2
-                className={`text-2xl sm:text-3xl md:text-4xl font-bold text-white text-center mb-12 sm:mb-16 animate-on-load ${
-                  isLoaded ? "animate-fade-in-up animate-delay-1000" : ""
-                }`}
-              >
-                About Me
-              </h2>
+              <div className="flex flex-col items-center mb-12">
+                <div
+                  className={`inline-block px-3 py-1 rounded-full bg-primary/10 dark:bg-primary/20 border border-primary/20 text-primary text-sm font-medium mb-4 shadow-sm animate-on-load ${
+                    isLoaded ? "animate-fade-in-up animate-delay-100" : ""
+                  }`}
+                >
+                  Get to Know Me
+                </div>
+
+                <h2
+                  className={`text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-4 text-center animate-on-load ${
+                    isLoaded ? "animate-fade-in-up animate-delay-200" : ""
+                  }`}
+                >
+                  About <span className="text-primary">Me</span>
+                </h2>
+
+                <p
+                  className={`text-muted-foreground text-center max-w-2xl mb-8 animate-on-load ${
+                    isLoaded ? "animate-fade-in-up animate-delay-300" : ""
+                  }`}
+                >
+                  A passionate 3D artist with a focus on creating immersive
+                  digital environments
+                </p>
+              </div>
 
               <div className="grid lg:grid-cols-2 gap-8 sm:gap-12 max-w-6xl mx-auto">
                 <div
                   className={`space-y-4 sm:space-y-6 animate-on-load ${
-                    isLoaded ? "animate-slide-in-left animate-delay-1200" : ""
+                    isLoaded ? "animate-slide-in-left animate-delay-400" : ""
                   }`}
                 >
-                  <h3 className="text-xl sm:text-2xl font-semibold text-white mb-4">
-                    My Journey
-                  </h3>
-                  <div className="text-gray-300 space-y-3 sm:space-y-4 text-sm sm:text-base">
+                  <div className="flex items-center gap-2 mb-4">
+                    <div className="h-8 w-1 bg-primary rounded-full"></div>
+                    <h3 className="text-xl sm:text-2xl font-semibold text-foreground">
+                      My Journey
+                    </h3>
+                  </div>
+                  <div className="text-muted-foreground space-y-3 sm:space-y-4 text-sm sm:text-base">
                     <p>
                       With over years of experience in 3D art and 3D Environment
                       Designing, I've had the privilege of working on diverse
@@ -415,60 +574,69 @@ export default function Portfolio() {
 
                 <div
                   className={`space-y-4 sm:space-y-6 animate-on-load ${
-                    isLoaded ? "animate-slide-in-right animate-delay-1200" : ""
+                    isLoaded ? "animate-slide-in-right animate-delay-400" : ""
                   }`}
                 >
-                  <h3 className="text-xl sm:text-2xl font-semibold text-white mb-4">
-                    Skills & Achievements
-                  </h3>
+                  <div className="flex items-center gap-2 mb-4">
+                    <div className="h-8 w-1 bg-primary rounded-full"></div>
+                    <h3 className="text-xl sm:text-2xl font-semibold text-foreground">
+                      Skills & Achievements
+                    </h3>
+                  </div>
                   <div className="space-y-3 sm:space-y-4">
-                    <div className="flex items-center space-x-3">
-                      <Award className="h-4 w-4 sm:h-5 sm:w-5 text-cyan-400 flex-shrink-0" />
-                      <span className="text-gray-300 text-sm sm:text-base">
+                    <div className="flex items-center gap-3 p-3 rounded-lg border border-border/40 bg-card/20 dark:bg-card/10 shadow-sm">
+                      <Award className="h-4 w-4 sm:h-5 sm:w-5 text-primary flex-shrink-0" />
+                      <span className="text-foreground/80 text-sm sm:text-base">
                         Quick in adapting according to environments
                       </span>
                     </div>
-                    <div className="flex items-center space-x-3">
-                      <Target className="h-4 w-4 sm:h-5 sm:w-5 text-cyan-400 flex-shrink-0" />
-                      <span className="text-gray-300 text-sm sm:text-base">
+                    <div className="flex items-center gap-3 p-3 rounded-lg border border-border/40 bg-card/20 dark:bg-card/10 shadow-sm">
+                      <Target className="h-4 w-4 sm:h-5 sm:w-5 text-primary flex-shrink-0" />
+                      <span className="text-foreground/80 text-sm sm:text-base">
                         Worked on variety of Personal Projects
                       </span>
                     </div>
-                    <div className="flex items-center space-x-3">
-                      <CircleFadingPlus className="h-4 w-4 sm:h-5 sm:w-5 text-cyan-400 flex-shrink-0" />
-                      <span className="text-gray-300 text-sm sm:text-base">
+                    <div className="flex items-center gap-3 p-3 rounded-lg border border-border/40 bg-card/20 dark:bg-card/10 shadow-sm">
+                      <CircleFadingPlus className="h-4 w-4 sm:h-5 sm:w-5 text-primary flex-shrink-0" />
+                      <span className="text-foreground/80 text-sm sm:text-base">
                         Specialized in Realtime Rendering
                       </span>
                     </div>
                   </div>
 
                   <div className="space-y-3">
-                    <h4 className="text-base sm:text-lg font-medium text-white">
-                      Core Competencies
-                    </h4>
-                    <div className="flex flex-wrap gap-2">
-                      {[
-                        "Environment Designing",
-                        "3D Modeling",
-                        "Texturing Painting",
-                        "Prop Designing",
-                        "Animation",
-                        "3D Costume Designing",
-                        "Digital Sculpting",
-                        "Game Assets",
-                        "...",
-                      ].map((skill, index) => (
-                        <Badge
-                          key={index}
-                          variant="secondary"
-                          className={`bg-white/10 text-white border-white/20 hover:text-black text-xs sm:text-sm animate-on-load ${
-                            isLoaded ? "animate-fade-in" : ""
-                          }`}
-                          style={{ animationDelay: `${1.4 + index * 0.1}s` }}
-                        >
-                          {skill}
-                        </Badge>
-                      ))}
+                    <div className="flex flex-col gap-4">
+                      <div className="flex items-center gap-2">
+                        <div className="h-8 w-1 bg-primary rounded-full"></div>
+                        <h4 className="text-base sm:text-lg font-medium text-foreground">
+                          Core Competencies
+                        </h4>
+                      </div>
+
+                      <div className="flex flex-wrap gap-2 pl-3">
+                        {[
+                          "Environment Designing",
+                          "3D Modeling",
+                          "Texturing Painting",
+                          "Prop Designing",
+                          "Animation",
+                          "3D Costume Designing",
+                          "Digital Sculpting",
+                          "Game Assets",
+                          "...",
+                        ].map((skill, index) => (
+                          <Badge
+                            key={index}
+                            variant="secondary"
+                            className={`bg-primary/0 dark:bg-primary/20 text-primary border-primary/20 border hover:bg-primary/20 dark:hover:bg-primary/30 text-xs sm:text-sm shadow-sm animate-on-load ${
+                              isLoaded ? "animate-fade-in" : ""
+                            }`}
+                            style={{ animationDelay: `${0.8 + index * 0.1}s` }}
+                          >
+                            {skill}
+                          </Badge>
+                        ))}
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -477,127 +645,146 @@ export default function Portfolio() {
           </section>
 
           {/* Projects Showcase */}
-          <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
-            <div className="container mx-auto">
-              <h2
-                className={`text-2xl sm:text-3xl md:text-4xl font-bold text-white text-center mb-12 sm:mb-16 flex justify-center items-center gap-4 animate-on-load ${
-                  isLoaded ? "animate-fade-in-up animate-delay-1000" : ""
-                }`}
-              >
-                <Award className="h-6 w-6 sm:h-8 sm:w-8 text-cyan-400" />
-                Top Featured
-              </h2>
+          <section className="py-16 md:py-24 bg-background dark:bg-background/80">
+            <div className="container mx-auto px-4 max-w-7xl">
+              <div className="flex flex-col items-center mb-12">
+                <div
+                  className={`inline-block px-3 py-1 rounded-full bg-primary/10 dark:bg-primary/20 border border-primary/20 text-primary text-sm font-medium mb-4 shadow-sm animate-on-load ${
+                    isLoaded ? "animate-fade-in-up animate-delay-100" : ""
+                  }`}
+                >
+                  Featured Work
+                </div>
 
-              <div
-                className={`animate-on-load ${
-                  isLoaded ? "animate-fade-in-up animate-delay-1200" : ""
-                }`}
-              >
-                <ProjectCarousel />
+                <h2
+                  className={`text-3xl md:text-4xl font-bold text-foreground mb-4 text-center animate-on-load ${
+                    isLoaded ? "animate-fade-in-up animate-delay-200" : ""
+                  }`}
+                >
+                  Projects <span className="text-primary">Showcase</span>
+                </h2>
+
+                <p
+                  className={`text-muted-foreground text-center max-w-2xl mb-8 animate-on-load ${
+                    isLoaded ? "animate-fade-in-up animate-delay-300" : ""
+                  }`}
+                >
+                  Explore my latest 3D projects and creative work
+                </p>
+              </div>
+
+              <div className="relative">
+                <div className="absolute -inset-1 bg-gradient-to-r from-primary/5 via-primary/10 to-secondary/5 dark:from-primary/10 dark:via-primary/15 dark:to-secondary/10 rounded-xl blur-xl opacity-50 dark:opacity-70"></div>
+                <div className="relative">
+                  <ProjectCarousel
+                    title="Featured Projects"
+                    subtitle="Explore my latest work"
+                    autoScroll={true}
+                    autoScrollInterval={5000}
+                    maxProjects={6}
+                  />
+                </div>
               </div>
             </div>
           </section>
 
           {/* Contact Section */}
-          {/* Contact Section */}
-          <section className="py-16 sm:py-20 bg-black/20 px-4 sm:px-6 lg:px-8">
+          <section className="py-16 sm:py-20 bg-background/50 px-4 sm:px-6 lg:px-8">
             <div className="container mx-auto">
-              <div className="max-w-2xl mx-auto">
-                <h2
-                  className={`text-2xl sm:text-3xl md:text-4xl font-bold text-white text-center mb-8 sm:mb-12 animate-on-load ${
-                    isLoaded ? "animate-fade-in-up animate-delay-1000" : ""
-                  }`}
-                >
-                  Let's Create Something Amazing
-                </h2>
+              <div className="max-w-3xl mx-auto bg-card/30 dark:bg-card/20 border border-border/40 rounded-2xl p-8 md:p-12 relative overflow-hidden">
+                <div className="absolute -inset-0.5 bg-gradient-to-r from-primary/5 to-secondary/5 dark:from-primary/10 dark:to-secondary/10 rounded-2xl blur-xl opacity-50 dark:opacity-70 -z-10"></div>
 
-                <Card
-                  className={`bg-white/10 backdrop-blur-md border border-white/20 animate-on-load ${
-                    isLoaded ? "animate-scale-in animate-delay-1200" : ""
-                  }`}
-                >
-                  <CardContent className="p-6 sm:p-8">
-                    <form className="space-y-6">
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-                        <div>
-                          <Input
-                            placeholder="Your Name"
-                            disabled
-                            className="bg-white/10 border-white/20 text-white placeholder:text-gray-400 focus:border-cyan-400 h-10 sm:h-11 cursor-not-allowed opacity-60"
-                          />
-                        </div>
-                        <div>
-                          <Input
-                            type="email"
-                            disabled
-                            placeholder="Your Email"
-                            className="bg-white/10 border-white/20 text-white placeholder:text-gray-400 focus:border-cyan-400 h-10 sm:h-11 cursor-not-allowed opacity-60"
-                          />
-                        </div>
-                      </div>
-                      <div>
-                        <Textarea
-                          placeholder="Tell me about your project..."
-                          disabled
-                          rows={4}
-                          className="bg-white/10 border-white/20 text-white placeholder:text-gray-400 focus:border-cyan-400 text-sm sm:text-base cursor-not-allowed opacity-60"
-                        />
-                      </div>
-                      <Button
-                        type="submit"
-                        disabled
-                        className="w-full bg-gradient-to-r from-cyan-500 to-purple-500 hover:from-cyan-600 hover:to-purple-600 text-white border-0 h-10 sm:h-11 opacity-60 cursor-not-allowed"
-                      >
-                        <Mail className="mr-2 h-4 w-4" />
-                        Send Message
-                      </Button>
-                    </form>
+                <div className="relative z-10 text-center">
+                  <div
+                    className={`inline-block px-3 py-1 rounded-full bg-foreground/20 dark:bg-foreground/15 border border-foreground/50 text-foreground text-sm font-medium mb-4 shadow-sm animate-on-load ${
+                      isLoaded ? "animate-fade-in-up animate-delay-100" : ""
+                    }`}
+                  >
+                    Get in Touch
+                  </div>
 
-                    <div className="mt-6 sm:mt-8 pt-6 sm:pt-8 border-t border-white/20 text-center">
-                      <p className="text-gray-300 mb-3 sm:mb-4 text-sm sm:text-base">
-                        This service is currently in the development phase.
-                        <br />
-                        <span className="font-semibold">
-                          Reach out directly:
-                        </span>
-                      </p>
-                      <div className="inline-flex">
-                        <Badge
-                          variant="secondary"
-                          className="bg-white/10 text-white border-white/20 hover:text-black text-xs sm:text-sm"
-                        >
-                          <Link
-                            href="mailto:patilmi4441@gmail.com"
-                            className="text-cyan-400 flex items-center justify-center space-x-2 text-sm sm:text-base"
-                          >
-                            <Mail className="h-4 w-4" />
-                            <span>patilmi4441@gmail.com</span>
-                          </Link>
-                        </Badge>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
+                  <h2
+                    className={`text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-4 animate-on-load ${
+                      isLoaded ? "animate-fade-in-up animate-delay-200" : ""
+                    }`}
+                  >
+                    Let's <span className="text-primary">Connect</span>
+                  </h2>
+
+                  <p
+                    className={`text-muted-foreground mb-8 sm:mb-10 max-w-xl mx-auto animate-on-load ${
+                      isLoaded ? "animate-fade-in-up animate-delay-300" : ""
+                    }`}
+                  >
+                    Have a project in mind or want to collaborate? I'd love to
+                    hear from you. Let's discuss how we can bring your vision to
+                    life.
+                  </p>
+
+                  <div
+                    className={`flex flex-col sm:flex-row items-center justify-center gap-4 animate-on-load ${
+                      isLoaded ? "animate-fade-in-up animate-delay-400" : ""
+                    }`}
+                  >
+                    <Button
+                      size="lg"
+                      onClick={() => (window.location.href = "/contact")}
+                      className="bg-secondary hover:bg-secondary/90 text-secondary-foreground border-0 group text-base px-8 py-3 rounded-lg shadow-[0_4px_12px_rgba(0,0,0,0.08)] dark:shadow-[0_4px_12px_rgba(0,0,0,0.2)] hover:shadow-[0_6px_16px_rgba(0,0,0,0.12)] dark:hover:shadow-[0_6px_16px_rgba(0,0,0,0.3)] w-full sm:w-auto"
+                    >
+                      Contact Me
+                      <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                    </Button>
+
+                    <Link
+                      href="mailto:mihirpatil.work@gmail.com"
+                      className="text-foreground/80 hover:text-foreground hover:border-foreground/20 transition-colors flex items-center gap-2 w-full sm:w-auto justify-center"
+                    >
+                      <Mail className="h-4 w-4" />
+                      mihirpatil.work@gmail.com
+                    </Link>
+                  </div>
+                </div>
               </div>
             </div>
           </section>
 
           {/* Footer */}
           <footer
-            className={`py-8 sm:py-12 bg-black/40 backdrop-blur-md border-t border-white/10 px-4 sm:px-6 lg:px-8 animate-on-load ${
+            className={`py-8 sm:py-12 bg-background dark:bg-background/80 border-t border-border/30 px-4 sm:px-6 lg:px-8 animate-on-load ${
               isLoaded ? "animate-fade-in animate-delay-1400" : ""
             }`}
           >
             <div className="container mx-auto">
-              <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-                <div className="text-gray-400 text-sm sm:text-base text-center md:text-left">
+              <div className="flex flex-col md:flex-row justify-between items-center gap-4 md:gap-6">
+                <div className="text-muted-foreground text-sm sm:text-base text-center md:text-left">
                   <p>
                     &copy; {new Date().getFullYear()} Mihir Patil. All rights
                     reserved.
                   </p>
                 </div>
 
-                <div className="flex flex-wrap justify-center space-x-4 sm:space-x-6">
+                <div className="flex items-center gap-6">
+                  <Link
+                    href="/"
+                    className="text-muted-foreground hover:text-foreground hover:text-primary transition-colors text-sm"
+                  >
+                    Home
+                  </Link>
+                  <Link
+                    href="/projects"
+                    className="text-muted-foreground hover:text-foreground hover:text-primary transition-colors text-sm"
+                  >
+                    Projects
+                  </Link>
+                  <Link
+                    href="/contact"
+                    className="text-muted-foreground hover:text-foreground hover:text-primary transition-colors text-sm"
+                  >
+                    Contact
+                  </Link>
+                </div>
+
+                <div className="flex space-x-3">
                   {[
                     {
                       name: "ArtStation",
@@ -615,9 +802,25 @@ export default function Portfolio() {
                     <Link
                       key={index}
                       href={social.href}
-                      className="text-gray-400 hover:text-cyan-400 transition-colors text-sm sm:text-base"
+                      className={`p-2 rounded-full bg-secondary/20 dark:bg-secondary/30 hover:bg-secondary/30 dark:hover:bg-secondary/40 shadow-sm hover:shadow-md transition-all duration-300 flex items-center justify-center animate-on-load ${
+                        isLoaded ? "animate-fade-in-up" : ""
+                      }`}
+                      style={{ animationDelay: `${0.3 + index * 0.1}s` }}
+                      aria-label={social.name}
                     >
-                      {social.name}
+                      <div className="bg-white dark:bg-gray-800 rounded-full p-1">
+                        <Image
+                          src={getLogoPath(social.name)}
+                          alt={social.name}
+                          width={16}
+                          height={16}
+                          className="object-contain"
+                          onError={(e) => {
+                            const target = e.target as HTMLImageElement;
+                            target.src = "/placeholder-logo.svg";
+                          }}
+                        />
+                      </div>
                     </Link>
                   ))}
                 </div>
