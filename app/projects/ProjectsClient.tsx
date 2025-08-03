@@ -6,7 +6,13 @@ import { fetchProjects, fetchCategories } from "@/lib/projects";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ArrowLeft, X, ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
+import {
+  ArrowLeft,
+  X,
+  ChevronLeft,
+  ChevronRight,
+  Sparkles,
+} from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import Image from "next/image";
 import { useTheme } from "next-themes";
@@ -596,10 +602,10 @@ export default function ProjectsClient() {
                   </div>
                 </div>
                 <Button
-                onClick={() => setSelectedProject(null)}
-                variant="ghost"
-                className="text-muted-foreground hover:text-foreground text-2xl w-10 h-10 flex items-center justify-center bg-primary/10 rounded-full hover:bg-primary/20 transition-all duration-300 p-0"
-              >
+                  onClick={() => setSelectedProject(null)}
+                  variant="ghost"
+                  className="text-muted-foreground hover:text-foreground text-2xl w-10 h-10 flex items-center justify-center bg-primary/10 rounded-full hover:bg-primary/20 transition-all duration-300 p-0"
+                >
                   <X size={20} />
                 </Button>
               </div>
@@ -728,8 +734,8 @@ export default function ProjectsClient() {
                 variant="ghost"
                 className={`px-4 py-2 transition-all duration-200 ${
                   selectedCategory === "All"
-                    ? "text-foreground font-medium border-b-2 border-primary rounded-none"
-                    : "text-muted-foreground hover:text-foreground rounded-none"
+                    ? "text-foreground font-medium border-b-2 border-primary rounded-none hover:bg-primary/10 hover:rounded-sm hover:border-none"
+                    : "text-muted-foreground hover:text-foreground rounded-none hover:bg-primary/10 hover:rounded-sm hover:border-none"
                 }`}
               >
                 All Projects
@@ -741,8 +747,8 @@ export default function ProjectsClient() {
                   variant="ghost"
                   className={`px-4 py-2 transition-all duration-200 ${
                     selectedCategory === category
-                      ? "text-foreground font-medium border-b-2 border-primary rounded-none"
-                      : "text-muted-foreground hover:text-foreground rounded-none"
+                      ? "text-foreground font-medium border-b-2 border-primary rounded-none hover:bg-primary/10 hover:rounded-sm hover:border-none"
+                      : "text-muted-foreground hover:text-foreground rounded-none hover:bg-primary/10 hover:rounded-sm hover:border-none"
                   }`}
                 >
                   {category}
@@ -753,14 +759,15 @@ export default function ProjectsClient() {
         </div>
 
         {/* Project Cards - Minimalist Grid */}
-        <div className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10 max-w-7xl mx-auto animate-on-load ${isLoaded ? "animate-fade-in animate-delay-500" : ""}`}>
+        <div
+          className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10 max-w-7xl mx-auto animate-on-load ${
+            isLoaded ? "animate-fade-in animate-delay-500" : ""
+          }`}
+        >
           {isLoading
             ? // Show skeleton loaders for project cards
               Array.from({ length: 6 }).map((_, index) => (
-                <ProjectCardSkeleton
-                  key={index}
-                  className="h-[400px]"
-                />
+                <ProjectCardSkeleton key={index} className="h-[400px]" />
               ))
             : // Show actual project cards with animations
               filteredProjects.map((project, index) => {
@@ -771,30 +778,32 @@ export default function ProjectsClient() {
                 return (
                   <div
                     key={index}
-                    className={`group relative overflow-hidden rounded-lg bg-card/50 border border-border/20 shadow-sm transition-all duration-300 hover:shadow-md cursor-pointer h-[400px] animate-on-load ${isLoaded ? "animate-fade-in" : ""}`}
+                    className={`group relative overflow-hidden rounded-lg bg-card/50 border border-border/20 shadow-sm transition-all duration-300 hover:shadow-md cursor-pointer h-[400px] animate-on-load ${
+                      isLoaded ? "animate-fade-in" : ""
+                    }`}
                     style={{ animationDelay: `${0.5 + index * 0.1}s` }}
                     onClick={() => router.push(`/projects/${project.slug}`)}
                   >
                     {/* Image Carousel Background */}
                     <ImageCarousel images={imageMedia} />
 
-                    <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-secondary/10 opacity-50" />
+                    <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-secondary/10 bg-opacity-10" />
 
                     {/* Share Button */}
                     <div className="absolute top-4 right-4 z-50">
                       <div className="relative">
                         <Button
-                  onClick={(e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    setShareMenuOpen(
-                      shareMenuOpen === index ? null : index
-                    );
-                  }}
-                  variant="ghost"
-                  className="p-2 bg-background/60 backdrop-blur-sm rounded-full text-foreground hover:bg-primary/20 transition-colors opacity-0 group-hover:opacity-100 border border-border/40"
-                  title="Share Project"
-                >
+                          onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            setShareMenuOpen(
+                              shareMenuOpen === index ? null : index
+                            );
+                          }}
+                          variant="ghost"
+                          className="p-2 bg-background/60 backdrop-blur-sm rounded-full text-foreground hover:bg-primary/20 transition-colors opacity-0 group-hover:opacity-100 border border-border/40"
+                          title="Share Project"
+                        >
                           <svg
                             className="w-4 h-4"
                             fill="none"
@@ -940,12 +949,16 @@ export default function ProjectsClient() {
                             </Badge>
                           ))}
                         </div>
-                        <h3 className="text-lg font-bold text-foreground mb-1 group-hover:text-primary transition-colors">
-                          {project.title}
-                        </h3>
-                        <p className="text-sm text-muted-foreground leading-relaxed line-clamp-2">
-                          {project.description}
-                        </p>
+                        <div className="absolute bottom-0 left-0 right-0 px-4 py-12 bg-gradient-to-t from-black/60 to-transparent">
+                          <Badge className="backdrop-blur-sm bg-neutral-900/10 dark:bg-neutral-900/50 border-none px-4 hover:shadow-none hover:scale-100">
+                            <h3 className="text-lg font-bold text-foreground mb-1 group-hover:text-primary transition-colors">
+                              {project.title}
+                            </h3>
+                          </Badge>
+                          <p className="text-sm text-muted-foreground leading-relaxed line-clamp-2">
+                            {project.description}
+                          </p>
+                        </div>
                       </div>
 
                       <div className="flex items-center justify-between">

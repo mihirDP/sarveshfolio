@@ -137,7 +137,7 @@ export default function Portfolio() {
                     <Button
                       size="lg"
                       onClick={() => (window.location.href = "/projects")}
-                      className="bg-primary hover:bg-primary/90 text-primary-foreground border-0 group text-base px-6 py-3 rounded-lg shadow-[0_4px_12px_rgba(0,0,0,0.08)] dark:shadow-[0_4px_12px_rgba(0,0,0,0.2)] hover:shadow-[0_6px_16px_rgba(0,0,0,0.12)] dark:hover:shadow-[0_6px_16px_rgba(0,0,0,0.3)]"
+                      className="bg-primary hover:bg-primary/90 text-primary-foreground border-0 group text-base px-6 py-3 rounded-lg shadow-[0_4px_12px_rgba(0,0,0,0.08)] dark:shadow-[0_4px_12px_rgba(0,0,0,0.2)] hover:shadow-[0_6px_16px_rgba(0,0,0,0.12)] dark:hover:shadow-[0_6px_16px_rgba(0,0,0,0.3)] hover:scale-[0.98] transition-all duration-200"
                     >
                       View Projects
                       <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
@@ -256,7 +256,7 @@ export default function Portfolio() {
 
                       <div className="px-3 py-1.5 rounded-lg bg-background/90 dark:bg-background/80 backdrop-blur-sm text-xs font-medium border border-border/40 flex items-center gap-1.5 shadow-sm">
                         <Sparkles className="h-3.5 w-3.5 text-primary" />
-                        Available for work
+                        Works at Foodett
                       </div>
                     </div>
                   </div>
@@ -317,19 +317,19 @@ export default function Portfolio() {
                       name: "LinkedIn",
                       href: "https://www.linkedin.com/in/mihir-patil-765806198/",
                       logoDark: "/logos_darkMode/linkedin_darkMode.png",
-                      logoLight: "/logos_lightMode/linkedin_lightMode.png",
+                      logoLight: "/logos_colored/linkedin_colored.svg",
                     },
                     {
                       name: "ArtStation",
                       href: "https://www.artstation.com/themihirpatil11",
                       logoDark: "/logos_darkMode/artstation_darkMode.png",
-                      logoLight: "/logos_lightMode/artstation_lightMode.png",
+                      logoLight: "/logos_colored/artstation_colored.png",
                     },
                     {
                       name: "Behance",
                       href: "https://www.behance.net/mihirpatil8",
                       logoDark: "/logos_darkMode/behance_darkMode.png",
-                      logoLight: "/logos_lightMode/behance_lightMode.png",
+                      logoLight: "/logos_colored/behance_colored.png",
                     },
                   ].map((social, index) => (
                     <Link
@@ -445,7 +445,7 @@ export default function Portfolio() {
             <div className="container mx-auto px-4 max-w-7xl">
               <div className="flex flex-col items-center mb-12">
                 <div
-                  className={`inline-block px-3 py-1 rounded-full bg-secondary/20 border border-secondary text-primary text-sm font-medium mb-4 shadow-sm animate-on-load ${
+                  className={`inline-block px-3 py-1 rounded-full bg-primary/10 dark:bg-primary/20 border border-primary/20 text-primary text-sm font-medium mb-4 shadow-sm animate-on-load ${
                     isLoaded ? "animate-fade-in-up animate-delay-100" : ""
                   }`}
                 >
@@ -696,7 +696,7 @@ export default function Portfolio() {
 
                 <div className="relative z-10 text-center">
                   <div
-                    className={`inline-block px-3 py-1 rounded-full bg-foreground/20 dark:bg-foreground/15 border border-foreground/50 text-foreground text-sm font-medium mb-4 shadow-sm animate-on-load ${
+                    className={`inline-block px-3 py-1 rounded-full bg-primary/10 dark:bg-primary/20 border border-primary/20 text-primary text-sm font-medium mb-4 shadow-sm animate-on-load ${
                       isLoaded ? "animate-fade-in-up animate-delay-100" : ""
                     }`}
                   >
@@ -729,7 +729,7 @@ export default function Portfolio() {
                     <Button
                       size="lg"
                       onClick={() => (window.location.href = "/contact")}
-                      className="bg-secondary hover:bg-secondary/90 text-secondary-foreground border-0 group text-base px-8 py-3 rounded-lg shadow-[0_4px_12px_rgba(0,0,0,0.08)] dark:shadow-[0_4px_12px_rgba(0,0,0,0.2)] hover:shadow-[0_6px_16px_rgba(0,0,0,0.12)] dark:hover:shadow-[0_6px_16px_rgba(0,0,0,0.3)] w-full sm:w-auto"
+                      className="bg-secondary hover:bg-secondary/90 text-secondary-foreground border-0 group text-base px-8 py-3 rounded-lg shadow-[0_4px_12px_rgba(0,0,0,0.08)] dark:shadow-[0_4px_12px_rgba(0,0,0,0.2)] hover:shadow-[0_6px_16px_rgba(0,0,0,0.12)] dark:hover:shadow-[0_6px_16px_rgba(0,0,0,0.3)] hover:scale-100 transition-all duration-300 w-full sm:w-auto"
                     >
                       Contact Me
                       <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
@@ -770,12 +770,14 @@ export default function Portfolio() {
                   >
                     Home
                   </Link>
+                  <div className="h-4 w-[1px] bg-border"></div>
                   <Link
                     href="/projects"
                     className="text-muted-foreground hover:text-foreground hover:text-primary transition-colors text-sm"
                   >
                     Projects
                   </Link>
+                  <div className="h-4 w-[1px] bg-border"></div>
                   <Link
                     href="/contact"
                     className="text-muted-foreground hover:text-foreground hover:text-primary transition-colors text-sm"
@@ -787,16 +789,29 @@ export default function Portfolio() {
                 <div className="flex space-x-3">
                   {[
                     {
+                      name: "LinkedIn",
+                      logoDark: "/logos_darkMode/linkedin_darkMode.png",
+                      logoLight: "/logos_lightMode/linkedin_lightMode.png",
+                      href: "https://www.linkedin.com/in/mihir-patil-765806198/",
+                    },
+                    {
                       name: "ArtStation",
+                      logoDark: "/logos_darkMode/artstation_darkMode.png",
+                      logoLight: "/logos_lightMode/artstation_lightMode.png",
                       href: "https://www.artstation.com/themihirpatil11",
                     },
                     {
                       name: "Behance",
+                      logoDark: "/logos_darkMode/behance_darkMode.png",
+                      logoLight: "/logos_lightMode/behance_lightMode.png",
                       href: "https://www.behance.net/mihirpatil8",
                     },
+
                     {
-                      name: "LinkedIn",
-                      href: "https://www.linkedin.com/in/mihir-patil-765806198/",
+                      name: "Instagram",
+                      href: "https://www.instagram.com/themihirpatil11",
+                      logoDark: "/logos_darkMode/instagram_darkMode.png",
+                      logoLight: "/logos_colored/instagram_colored.png",
                     },
                   ].map((social, index) => (
                     <Link
@@ -810,7 +825,11 @@ export default function Portfolio() {
                     >
                       <div className="bg-white dark:bg-gray-800 rounded-full p-1">
                         <Image
-                          src={getLogoPath(social.name)}
+                          src={
+                            resolvedTheme === "dark"
+                              ? social.logoDark
+                              : social.logoLight
+                          }
                           alt={social.name}
                           width={16}
                           height={16}

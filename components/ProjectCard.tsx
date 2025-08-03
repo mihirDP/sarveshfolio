@@ -365,7 +365,8 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   // Using getLogoPath function directly for all software logos
 
   // Determine if we're in mobile or tablet view for conditional rendering
-  const isMobileOrTablet = responsiveStyles.isMobile || responsiveStyles.isTablet;
+  const isMobileOrTablet =
+    responsiveStyles.isMobile || responsiveStyles.isTablet;
 
   return (
     <motion.div
@@ -413,7 +414,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
 
           {/* Media count indicator - Glass style */}
           <div className="absolute top-4 right-4 px-2 py-1 rounded-md backdrop-blur-md bg-background/30 border border-border/20 text-foreground text-xs font-medium shadow-sm">
-            {media.length} media
+            {media.length} Media
           </div>
 
           {/* Share Button - Glass style */}
@@ -684,44 +685,44 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
             />
           </div>
         )}
-        
+
         {/* Software badges - Glass style - Mobile/Tablet version positioned on thumbnail */}
         {isMobileOrTablet && software.length > 0 && (
           <div className="absolute bottom-4 left-4 right-4 z-10 flex flex-wrap gap-1.5">
-            {software
-              .slice(0, 3)
-              .map((soft, i) => (
-                <div
-                  key={i}
-                  className="flex items-center p-1.5 text-xs rounded-md backdrop-blur-md bg-background/40 border border-border/20 text-foreground transition-colors shadow-sm"
-                >
-                  <div className="rounded-full">
-                    <Image
-                      src={getLogoPath(soft)}
-                      alt={soft}
-                      width={18}
-                      height={18}
-                      className="object-contain"
-                      onError={(e) => {
-                        const target = e.target as HTMLImageElement;
-                        target.src = "/placeholder-logo.svg";
-                      }}
-                    />
-                  </div>
+            {software.slice(0, 3).map((soft, i) => (
+              <div
+                key={i}
+                className="flex items-center p-1.5 text-xs rounded-md backdrop-blur-md bg-background/40 border border-border/20 text-foreground transition-colors shadow-sm"
+              >
+                <div className="rounded-full">
+                  <Image
+                    src={getLogoPath(soft)}
+                    alt={soft}
+                    width={18}
+                    height={18}
+                    className="object-contain"
+                    onError={(e) => {
+                      const target = e.target as HTMLImageElement;
+                      target.src = "/placeholder-logo.svg";
+                    }}
+                  />
                 </div>
-              ))}
+              </div>
+            ))}
           </div>
         )}
       </motion.div>
 
       {/* Click to view indicator - Modern style */}
       <motion.div
-        className={`absolute top-4 left-4 px-2.5 py-1.5 rounded-full backdrop-blur-md bg-background/50 border border-border/30 text-foreground text-xs font-medium shadow-sm ${isMobileOrTablet ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'} transition-opacity duration-300`}
+        className={`absolute top-4 left-4 px-2.5 py-1.5 rounded-full backdrop-blur-md bg-background/50 border border-border/30 text-foreground text-xs font-medium shadow-sm ${
+          isMobileOrTablet ? "opacity-100" : "opacity-0 group-hover:opacity-100"
+        } transition-opacity duration-300`}
         variants={contentVariants}
         initial="initial"
         animate={isHovered || isMobileOrTablet ? "hover" : "initial"}
       >
-        {isMobileOrTablet ? '→ View' : 'View details →'}
+        {isMobileOrTablet ? "→ View" : "View details →"}
       </motion.div>
 
       {/* Enhanced border highlight effect */}
