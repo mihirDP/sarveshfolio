@@ -1,19 +1,27 @@
 //  /components/ProjectCarousal.tsx
 "use client";
 
-import {
-  PanInfo,
-  animate,
-  motion,
-  useMotionValue,
-  useTransform,
-} from "framer-motion";
+import { PanInfo, animate, motion, useMotionValue } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { fetchProjects } from "@/lib/projects";
 import { Project } from "@/data/projects";
 import ProjectCard from "./ProjectCard";
 
-const ProjectCarousel = () => {
+interface ProjectCarousalProps {
+  title?: string;
+  subtitle?: string;
+  autoScroll?: boolean;
+  autoScrollInterval?: number;
+  maxProjects?: number;
+}
+
+const ProjectCarousal = ({
+  title,
+  subtitle,
+  autoScroll = true,
+  autoScrollInterval = 5000,
+  maxProjects = 6,
+}: ProjectCarousalProps) => {
   const carouselRef = useRef<HTMLDivElement>(null);
   const [carouselWidth, setCarouselWidth] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
@@ -21,6 +29,8 @@ const ProjectCarousel = () => {
   const [projects, setProjects] = useState<Project[]>([]);
   const [loading, setLoading] = useState(true);
   const animationRef = useRef<any>(null);
+  // Add this state to track if it's a drag or click
+  const [dragStartPosition, setDragStartPosition] = useState({ x: 0, y: 0 });
 
   // Load projects on component mount
   useEffect(() => {
@@ -38,47 +48,53 @@ const ProjectCarousel = () => {
     loadProjects();
   }, []);
 
-  // Motion values for smooth dragging
+  // Motion value for horizontal scrolling
   const x = useMotionValue(0);
-  const rotateY = useTransform(x, [-200, 0, 200], [-5, 0, 5]);
 
-  // Card width including gap (responsive) - modified for portrait layout
-  const [cardWidth, setCardWidth] = useState(280); // Base card width - reduced for portrait layout
-  const gap = 24; // Gap between cards
+  // Card width including gap (responsive)
+  const [cardWidth, setCardWidth] = useState(280); // Base card width
+  const [gap, setGap] = useState(40); // Default gap size
   const itemWidth = cardWidth + gap;
 
-  // Update card width based on screen size - modified for portrait layout
+  // Update card width and gap based on screen size
   useEffect(() => {
-    const updateCardWidth = () => {
+    const updateResponsiveValues = () => {
       if (window.innerWidth < 640) {
-        // Mobile
-        setCardWidth(220);
+        // Mobile - reduced card width and increased gap for better mobile display
+        setCardWidth(200);
+        setGap(40); // Increased gap for mobile
       } else if (window.innerWidth < 1024) {
         // Tablet
         setCardWidth(250);
+        setGap(50); // Increased gap for tablet
       } else {
         // Desktop
         setCardWidth(280);
+        setGap(70); // Increased gap for desktop
       }
     };
 
-    // Set initial width
-    updateCardWidth();
+    // Set initial values
+    updateResponsiveValues();
 
     // Add resize listener
-    window.addEventListener("resize", updateCardWidth);
+    window.addEventListener("resize", updateResponsiveValues);
 
     // Cleanup
-    return () => window.removeEventListener("resize", updateCardWidth);
+    return () => window.removeEventListener("resize", updateResponsiveValues);
   }, []);
-
-  // Auto-scroll configuration
-  const AUTO_SCROLL_SPEED = 0.5; // Pixels per frame (adjust for speed)
-  const SCROLL_DIRECTION = -1; // -1 for left, 1 for right
 
   // Create infinite loop by tripling the projects
   const infiniteProjects = [...projects, ...projects, ...projects];
   const totalWidth = infiniteProjects.length * itemWidth;
+
+  // Auto-scroll configuration
+  const AUTO_SCROLL_SPEED = 0.3; // Slower speed for better viewing of the scaling effect
+  const SCROLL_DIRECTION = -1; // -1 for left, 1 for right
+
+  // Create motion values for each card (all set to 1 for linear scrolling)
+  // We'll keep this structure to maintain compatibility with the rest of the code
+  const cardScales = Array.from({ length: 30 }, () => useMotionValue(1));
 
   // Auto-scroll animation loop
   useEffect(() => {
@@ -131,11 +147,7 @@ const ProjectCarousel = () => {
     return () => window.removeEventListener("resize", updateCarouselWidth);
   }, []);
 
-  // Handle drag start - pause auto-scroll
-  // Add this state to track if it's a drag or click
-  const [dragStartPosition, setDragStartPosition] = useState({ x: 0, y: 0 });
-
-  // Modify handleDragStart
+  // Handle drag start
   const handleDragStart = (event: MouseEvent | TouchEvent | PointerEvent) => {
     setIsDragging(true);
     const clientX =
@@ -145,7 +157,7 @@ const ProjectCarousel = () => {
     setDragStartPosition({ x: clientX, y: clientY });
   };
 
-  // Modify handleDragEnd
+  // Handle drag end
   const handleDragEnd = (
     event: MouseEvent | TouchEvent | PointerEvent,
     info: PanInfo
@@ -214,6 +226,21 @@ const ProjectCarousel = () => {
     x.set(targetX);
   };
 
+  // No scaling calculation needed for linear scrolling
+
+  // No need to update scales for linear scrolling
+  useEffect(() => {
+    if (cardScales.length === 0) return;
+
+    // Set all scales to 1 for linear scrolling
+    infiniteProjects.forEach((_, index) => {
+      // Only update scales for indices that exist in our cardScales array
+      if (index < cardScales.length) {
+        cardScales[index].set(1);
+      }
+    });
+  }, [infiniteProjects, cardScales]);
+
   // Show loading state
   if (loading) {
     return (
@@ -223,31 +250,29 @@ const ProjectCarousel = () => {
     );
   }
 
+  // Calculate active index outside of the render function
+  const getActiveIndex = () => {
+    const currentPosition = -x.get() % (itemWidth * projects.length);
+    const currentIndex =
+      Math.round(currentPosition / itemWidth) % projects.length;
+    return currentIndex >= 0 ? currentIndex : projects.length + currentIndex;
+  };
+
+  const activeIndex = getActiveIndex();
+
   return (
-    <div className="relative w-full py-12 my-4 overflow-hidden">
-      {/* Background gradient for 3D depth */}
-      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-primary/5 to-transparent pointer-events-none" />
-
-      {/* Section title with Eagle.cool style */}
-      {/* <div className="mb-8 text-center">
-        <h3 className="text-2xl font-medium mb-2 text-foreground">
-          Featured Projects
-        </h3>
-        <p className="text-muted-foreground max-w-md mx-auto">
-          Explore my recent work and creative endeavors
-        </p>
-      </div> */}
-
+    <div className="relative w-full py-8 my-8 overflow-hidden">
       {/* Main carousel container */}
-      <motion.div
+      <div
         ref={carouselRef}
-        className="relative perspective-1000 mx-auto max-w-[95%] px-4"
-        style={{ rotateY }}
+        className="relative mx-auto max-w-[95%] px-4 flex items-center justify-center"
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
+        style={{ perspective: "1000px" }} // Add perspective for better 3D effect
       >
+        {/* Carousel track */}
         <motion.div
-          className="flex gap-6 cursor-grab active:cursor-grabbing py-4"
+          className="w-full relative flex items-center"
           style={{ x }}
           drag="x"
           dragConstraints={{
@@ -263,33 +288,41 @@ const ProjectCarousel = () => {
           {infiniteProjects.map((project, index) => (
             <motion.div
               key={`${project.title}-${index}`}
-              className="flex-shrink-0 transition-all duration-300"
-              whileHover={{ y: -5 }}
+              className="inline-flex px-3 sm:px-4 md:px-5 cursor-grab active:cursor-grabbing"
+              style={{
+                width: cardWidth,
+                marginRight: gap,
+                // No scaling for linear scrolling
+                zIndex: index, // Simple z-index based on order
+                willChange: "transform", // Optimize for performance
+              }}
+              // Remove whileHover to prevent scaling issues when mouse leaves
+              // The card already has a highlight effect from ProjectCard component
+              transition={{ type: "spring", stiffness: 400, damping: 30 }}
             >
-              <ProjectCard {...project} index={index} />
+              <div className="w-full transition-all duration-300 ease-out">
+                <ProjectCard {...project} index={index} />
+              </div>
             </motion.div>
           ))}
         </motion.div>
-      </motion.div>
+      </div>
 
-      {/* Navigation indicators with Eagle.cool style */}
-      <div className="flex justify-center mt-8 gap-3">
+      {/* Navigation indicators - modern style */}
+      <div className="flex justify-center mt-12 gap-4">
         {projects.map((_, index) => {
-          const currentIndex = Math.abs(
-            Math.round(x.get() / -itemWidth) % projects.length
-          );
-          const isActive = currentIndex === index;
+          const isActive = activeIndex === index;
 
           return (
             <motion.button
               key={index}
-              className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${
+              className={`relative h-2 rounded-full transition-all duration-300 overflow-hidden ${
                 isActive
-                  ? "bg-primary shadow-[0_0_10px_rgba(var(--primary)/0.5)]"
-                  : "bg-muted hover:bg-primary/50"
+                  ? "w-10 bg-primary"
+                  : "w-2 bg-muted hover:bg-primary/50"
               }`}
-              whileHover={{ scale: 1.2 }}
-              whileTap={{ scale: 0.9 }}
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.95 }}
               onClick={() => {
                 const targetX = -index * itemWidth;
                 animate(x, targetX, {
@@ -298,14 +331,26 @@ const ProjectCarousel = () => {
                   damping: 30,
                 });
               }}
-            />
+            >
+              {isActive && (
+                <motion.div
+                  className="absolute inset-0 bg-primary/50"
+                  animate={{ x: ["100%", "-100%"] }}
+                  transition={{
+                    repeat: Infinity,
+                    duration: 1.5,
+                    ease: "linear",
+                  }}
+                />
+              )}
+            </motion.button>
           );
         })}
       </div>
 
-      {/* Auto-scroll status indicator with Eagle.cool style */}
+      {/* Auto-scroll status indicator - modern glass style */}
       <motion.div
-        className="absolute top-4 right-6 flex items-center gap-2 text-muted-foreground text-xs glass px-3 py-1.5 rounded-full shadow-sm"
+        className="absolute top-4 right-6 flex items-center gap-2 text-muted-foreground text-xs backdrop-blur-md bg-background/30 border border-border/20 px-3 py-1.5 rounded-full shadow-sm"
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 1, duration: 0.3 }}
@@ -333,14 +378,14 @@ const ProjectCarousel = () => {
         </span>
       </motion.div>
 
-      {/* Drag instruction text with Eagle.cool style */}
+      {/* Interaction instructions - modern style */}
       <motion.div
         className="text-center mt-6"
         initial={{ opacity: 0 }}
         animate={{ opacity: isDragging ? 0 : 1 }}
         transition={{ duration: 0.3 }}
       >
-        <span className="glass px-4 py-1.5 rounded-full text-sm text-muted-foreground inline-flex items-center gap-2">
+        <span className="backdrop-blur-md bg-background/30 border border-border/20 px-4 py-1.5 rounded-full text-sm text-muted-foreground inline-flex items-center gap-2 shadow-sm">
           <svg
             width="15"
             height="15"
@@ -374,7 +419,7 @@ const ProjectCarousel = () => {
               fill="currentColor"
             />
           </svg>
-          {isHovered ? "Hover paused • " : ""}Drag to explore projects
+          {isHovered ? "Hover to rotate • " : ""}Drag to explore projects
           {!isHovered ? " • Auto-scrolling active" : ""}
         </span>
       </motion.div>
@@ -382,4 +427,4 @@ const ProjectCarousel = () => {
   );
 };
 
-export default ProjectCarousel;
+export default ProjectCarousal;

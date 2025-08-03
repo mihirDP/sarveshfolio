@@ -1,6 +1,6 @@
 "use client";
 import { Navbar } from "@/components/Navbar";
-import ProjectCarousel from "@/components/ProjectCarousal";
+import ProjectCarousal from "@/components/ProjectCarousal";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -676,7 +676,7 @@ export default function Portfolio() {
               <div className="relative">
                 <div className="absolute -inset-1 bg-gradient-to-r from-primary/5 via-primary/10 to-secondary/5 dark:from-primary/10 dark:via-primary/15 dark:to-secondary/10 rounded-xl blur-xl opacity-50 dark:opacity-70"></div>
                 <div className="relative">
-                  <ProjectCarousel
+                  <ProjectCarousal
                     title="Featured Projects"
                     subtitle="Explore my latest work"
                     autoScroll={true}
