@@ -7,7 +7,7 @@ export interface MediaItem {
 
 export interface Project {
   title: string;
-  slug: string; // New slug field
+  slug: string; // URL-friendly identifier
   category: string | string[];
   description: string;
   media: MediaItem[];
@@ -16,132 +16,100 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    title: "Tori",
-    slug: "tori",
-    category: ["3D Environment", "Architecture", "Nature"],
+    title: "Accident Analysis",
+    slug: "accident-analysis",
+    category: ["Data Analysis", "Geospatial Analysis", "Road Safety"],
     description:
-      "An intricately designed shrine environment featuring spiritual ambiance and architectural finesse.",
+      "A real-world end-to-end data analytics project aimed at identifying accident-prone zones, driver behavior patterns, legal compliance gaps, and geospatial trends to assist authorities in improving road safety and infrastructure planning.",
     media: [
-      { type: "video", url: "/Project_Media/Videos/LS_Slow-Track-Shot.mp4" },
-      { type: "image", url: "/Project_Media/Tori/R1_1.jpeg" },
-      { type: "image", url: "/Project_Media/Tori/R2_1.jpeg" },
-      { type: "image", url: "/Project_Media/Tori/R3_1.jpeg" },
-      { type: "image", url: "/Project_Media/Tori/R1.jpeg" },
-      { type: "image", url: "/Project_Media/Tori/R2.jpeg" },
-      { type: "image", url: "/Project_Media/Tori/R3.jpeg" },
+      { type: "image", url: "/Project_Media/Accident Analysis/1.png" },
+      { type: "image", url: "/Project_Media/Accident Analysis/2.png" },
+      { type: "image", url: "/Project_Media/Accident Analysis/3.png" },
+      { type: "image", url: "/Project_Media/Accident Analysis/4.png" },
+      { type: "image", url: "/Project_Media/Accident Analysis/5.png" },
+      { type: "image", url: "/Project_Media/Accident Analysis/6.png" },
     ],
-    software: ["Unreal Engine", "Blender", "Substance Painter"],
+    software: ["Python", "Power BI", "Excel", "MySQL"],
   },
   {
-    title: "The Canyon",
-    slug: "canyon",
-    category: ["3D Environment", "Video Environment"],
+    title: "Blinkit Sales Analysis",
+    slug: "blinkit-sales-analysis",
+    category: ["Data Analysis", "Sales Analytics", "Business Intelligence"],
     description:
-      "A majestic canyon scene showcasing dramatic rock formations and cinematic lighting.",
+      "This project focuses on uncovering trends in product performance, category-level sales, and customer purchasing patterns. The insights derived from this dashboard can support better inventory planning, promotional strategies, and business decisions to boost revenue and customer satisfaction.",
     media: [
-      { type: "video", url: "/Project_Media/Canyon/canyon_vid.mp4" },
-      { type: "image", url: "/Project_Media/Canyon/canyon_img.png" },
+      { type: "image", url: "/Project_Media/Blinkit Sales Analysis/1.png" },
     ],
-    software: ["Unreal Engine", "Blender"],
+    software: ["Power BI", "Excel", "MySQL"],
   },
   {
-    title: "Devis",
-    slug: "devis",
-    category: ["3D Characters", "Divine Models"],
+    title: "Churn Analysis",
+    slug: "churn-analysis",
+    category: ["Data Analysis", "Machine Learning", "Predictive Analytics"],
     description:
-      "A collection of deity character models featuring intricate detailing and cultural significance.",
+      "This end-to-end data analytics and machine learning project focuses on analyzing customer churn behavior in a telecom company using Power BI for visual analytics and Random Forest for predictive modeling. It includes two complete dashboard solutions — one for exploratory analysis and another for post-prediction insights to assist with customer retention strategies.",
     media: [
-      { type: "image", url: "/Project_Media/Devis/Lakshmi.jpg" },
-      { type: "image", url: "/Project_Media/Devis/Lalita.jpg" },
-      { type: "image", url: "/Project_Media/Devis/saraswati.jpg" },
-      { type: "image", url: "/Project_Media/Devis/trio.png" },
+      { type: "image", url: "/Project_Media/Churn Analysis/1.png" },
+      { type: "image", url: "/Project_Media/Churn Analysis/2.png" },
     ],
-    software: ["Blender", "Substance Painter", "Marvelous Designer"],
+    software: ["Power BI", "Python", "Pandas", "MySQL"],
   },
   {
-    title: "Garden",
-    slug: "garden",
-    category: ["3D Environment", "Nature"],
+    title: "Shopify Sales Analysis",
+    slug: "shopify-sales-analysis",
+    category: ["Data Analysis", "E-commerce", "Sales Analytics"],
     description:
-      "A serene garden environment filled with lush greenery and tranquil atmosphere.",
+      "Welcome to my end-to-end Data Analytics project, where I dove deep into a Shopify sales dataset to explore trends, clean data, store it in a database, and build some cool dashboards to visualize insights. This project was all about turning raw order data into meaningful, business-driven insights using Python, MySQL, and Power BI.",
     media: [
-      { type: "video", url: "/Project_Media/Garden/garden_vid.mp4" },
-      { type: "image", url: "/Project_Media/Garden/garden_img.png" },
+      { type: "image", url: "/Project_Media/Shopify Sales Analysis/1.png" },
+      { type: "image", url: "/Project_Media/Shopify Sales Analysis/2.png" },
     ],
-    software: ["Unreal Engine", "Blender"],
+    software: ["Python", "MySQL", "Power BI", "Pandas"],
   },
   {
-    title: "Hall",
-    slug: "hall",
-    category: ["3D Environment", "Architecture"],
+    title: "Student Social Media Analysis",
+    slug: "student-social-media-analysis",
+    category: ["Data Analysis", "Social Media", "Educational Research"],
     description:
-      "A grand hall environment designed with attention to lighting, structure, and spatial depth.",
+      "This project explores how social media addiction impacts students' mental health, sleep patterns, academic performance, and daily life. Using a real-world survey dataset, we transformed raw data into powerful insights using Python, MySQL, and Power BI.",
     media: [
-      { type: "video", url: "/Project_Media/hall/hall_vid.mp4" },
-      { type: "image", url: "/Project_Media/hall/hall_img.png" },
+      {
+        type: "image",
+        url: "/Project_Media/Student Social Media Analysis/1.png",
+      },
+      {
+        type: "image",
+        url: "/Project_Media/Student Social Media Analysis/2.png",
+      },
+      {
+        type: "image",
+        url: "/Project_Media/Student Social Media Analysis/3.png",
+      },
     ],
-    software: ["Unreal Engine", "Blender"],
+    software: ["Python", "MySQL", "Power BI", "Pandas"],
   },
   {
-    title: "Kali",
-    slug: "kali",
-    category: ["3D Characters", "Divine Models"],
+    title: "Tech SkillQuery",
+    slug: "tech-skillquery",
+    category: ["Data Analysis", "Career Research", "Skills Analysis"],
     description:
-      "A dynamic series of renders depicting Goddess Kali in various expressive forms.",
+      "Tech SkillQuery is a data-driven Power BI project designed to help aspiring professionals around the world explore and understand the key skills required to enter top tech roles such as Machine Learning Engineer, Data Analyst, Cloud Engineer, and more.",
     media: [
-      { type: "image", url: "/Project_Media/Kali/Kali_01.jpg" },
-      { type: "image", url: "/Project_Media/Kali/Kali_02.jpg" },
-      { type: "image", url: "/Project_Media/Kali/Kali_03.jpg" },
-      { type: "image", url: "/Project_Media/Kali/Kali_04.jpg" },
-      { type: "image", url: "/Project_Media/Kali/Kali_05.jpg" },
-      { type: "image", url: "/Project_Media/Kali/Kali_06.jpg" },
+      { type: "image", url: "/Project_Media/Tech SkillQuery Media/1.png" },
     ],
-    software: ["Blender", "Substance Painter", "Marvelous Designer"],
+    software: ["Power BI", "Excel", "R"],
   },
   {
-    title: "Lalita",
-    slug: "lalita",
-    category: ["3D Characters", "Divine Models"],
+    title: "Uber Analysis",
+    slug: "uber-analysis",
+    category: ["Data Analysis", "Transportation", "Geospatial Analysis"],
     description:
-      "A serene depiction of Goddess Lalita, accompanied by vibrant environments and symbolic aesthetics.",
+      "A comprehensive analysis of Uber ride data to identify patterns in ride frequency, peak hours, popular routes, and driver efficiency. This project uses data visualization techniques to provide actionable insights for optimizing operations and improving service quality.",
     media: [
-      { type: "video", url: "/Project_Media/Lalita/lalita_vid.mp4" },
-      { type: "image", url: "/Project_Media/Lalita/lalita_1.png" },
-      { type: "image", url: "/Project_Media/Lalita/lalita_2.png" },
-      { type: "image", url: "/Project_Media/Lalita/lalita_3.png" },
-      { type: "image", url: "/Project_Media/Lalita/lalita_4.png" },
-      { type: "image", url: "/Project_Media/Lalita/lalita_5.png" },
-      { type: "image", url: "/Project_Media/Lalita/lalita_6.jpeg" },
+      { type: "image", url: "/Project_Media/Uber Analysis/1.png" },
+      { type: "image", url: "/Project_Media/Uber Analysis/2.png" },
+      { type: "image", url: "/Project_Media/Uber Analysis/3.png" },
     ],
-    software: ["Blender", "Substance Painter", "Marvelous Designer"],
-  },
-  {
-    title: "Lavender Environment",
-    slug: "lavender-environment",
-    category: ["3D Environment", "Nature"],
-    description:
-      "A calming lavender field environment designed with vibrant color palettes and soft lighting.",
-    media: [
-      { type: "image", url: "/Project_Media/LavenderEnv/Lav1.jpg" },
-      { type: "image", url: "/Project_Media/LavenderEnv/Lav2.jpg" },
-      { type: "image", url: "/Project_Media/LavenderEnv/Lav3.jpg" },
-    ],
-    software: ["Blender"],
-  },
-  {
-    title: "Shrine",
-    slug: "shrine",
-    category: ["3D Environment", "Architecture"],
-    description:
-      "An intricately designed shrine environment featuring spiritual ambiance and architectural finesse.",
-    media: [
-      { type: "image", url: "/Project_Media/Shrine/Shrine_1.jpg" },
-      { type: "image", url: "/Project_Media/Shrine/Shrine_2.jpg" },
-      { type: "image", url: "/Project_Media/Shrine/Shrine_3.jpg" },
-      { type: "image", url: "/Project_Media/Shrine/Shrine_4.jpg" },
-      { type: "image", url: "/Project_Media/Shrine/Shrine_5.jpg" },
-      { type: "image", url: "/Project_Media/Shrine/Shrine_6.jpg" },
-    ],
-    software: ["Unreal Engine"],
+    software: ["Python", "Tableau", "Pandas", "MySQL"],
   },
 ];

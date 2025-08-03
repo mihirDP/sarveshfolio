@@ -16,49 +16,24 @@ export default function About() {
 
   // Function to get the appropriate logo path based on the current theme
   const getLogoPath = (software) => {
-    const theme = resolvedTheme || "dark";
-
-    if (theme === "dark") {
-      // Dark mode logos
-      switch (software) {
-        case "Blender":
-          return "/logos_darkMode/blender_darkMode.png";
-        case "Maya":
-          return "/logos_colored/maya__colored.png";
-        case "ZBrush":
-          return "/logos_darkMode/zbrush_darkMode.png";
-        case "Substance Painter":
-          return "/logos_darkMode/Adobe_Substance_3D_Painter_icon_darkMode.svg";
-        case "Unreal Engine":
-          return "/logos_darkMode/UE_darkMode.png";
-        case "Marvelous Designer":
-          return "/logos_colored/Marvelous-designer__colored.svg";
-        case "3DS Max":
-          return "/logos_colored/3Ds_colored.png";
-        default:
-          return "/placeholder-logo.svg";
-      }
-    } else {
-      // Light mode logos
-      switch (software) {
-        case "Unreal Engine":
-          return "/logos_lightMode/UE_lightMode.png";
-        case "ZBrush":
-          return "/logos_lightMode/Zbrush_lightMode.png";
-        // For others, fallback to colored or dark mode if light mode isn't available
-        case "Blender":
-          return "/logos_colored/blender_colored.png";
-        case "Maya":
-          return "/logos_colored/maya__colored.png";
-        case "Substance Painter":
-          return "/logos_colored/subpainter_colored.png";
-        case "Marvelous Designer":
-          return "/logos_colored/Marvelous-designer__colored.svg";
-        case "3DS Max":
-          return "/logos_colored/3Ds_colored.png";
-        default:
-          return "/placeholder-logo.svg";
-      }
+    // Using the existing logos from data_logo directory for both dark and light mode
+    switch (software.toLowerCase()) {
+      case "power bi":
+        return "/logos_colored/data_logo/powerbl.png";
+      case "python":
+        return "/logos_colored/data_logo/python.png";
+      case "excel":
+        return "/logos_colored/data_logo/excel.png";
+      case "mysql":
+        return "/logos_colored/data_logo/mysql.png";
+      case "pandas":
+        return "/logos_colored/data_logo/pandas.png";
+      case "r":
+        return "/logos_colored/data_logo/r.png";
+      case "tableau":
+        return "/logos_colored/data_logo/tableau.svg";
+      default:
+        return "/placeholder-logo.svg";
     }
   };
 
@@ -71,13 +46,13 @@ export default function About() {
   }, []);
 
   const tools = [
-    { name: "Unreal Engine" },
-    { name: "Blender" },
-    { name: "Substance Painter" },
-    { name: "Marvelous Designer" },
-    { name: "3DS Max" },
-    { name: "Maya" },
-    { name: "ZBrush" },
+    { name: "Power BI" },
+    { name: "Python" },
+    { name: "Excel" },
+    { name: "MySQL" },
+    { name: "Pandas" },
+    { name: "R" },
+    { name: "Tableau" },
   ];
 
   return (
@@ -120,17 +95,17 @@ export default function About() {
                 isLoaded ? "animate-fade-in-up animate-delay-300" : ""
               }`}
             >
-              The <span className="text-primary">Creative Mind</span> Behind the
-              Work
+              The <span className="text-primary">Analytical Mind</span> Behind
+              the Work
             </h1>
             <p
               className={`text-xl text-muted-foreground max-w-2xl mx-auto ${
                 isLoaded ? "animate-fade-in-up animate-delay-500" : ""
               }`}
             >
-              Hi, I'm Mihir, a 3D Artist and Digital Creator passionate about
-              building immersive environments, dynamic characters, and cinematic
-              animations.
+              Hi, I'm Sarvesh, a Data Analyst passionate about transforming
+              complex data into actionable insights, creating interactive
+              dashboards, and driving data-informed business decisions.
             </p>
           </div>
         </section>
@@ -148,10 +123,10 @@ export default function About() {
                 What Drives Me
               </h2>
               <p className="text-muted-foreground">
-                I've always been fascinated by the storytelling power of
-                visuals. Whether it's a tranquil lavender field or a powerful
-                deity character, my goal is to create experiences that evoke
-                emotion and curiosity.
+                I've always been fascinated by the storytelling power of data.
+                Whether it's uncovering customer behavior patterns or
+                identifying business trends, my goal is to create insights that
+                drive meaningful decisions and business growth.
               </p>
             </section>
 
@@ -162,26 +137,26 @@ export default function About() {
               <div className="space-y-3">
                 <div className="bg-card/30 backdrop-blur-md border border-border/40 rounded-lg p-4 shadow-sm hover:shadow-md transition-all duration-300">
                   <h3 className="text-primary font-semibold">
-                    Lighting & Composition
+                    Data Visualization
                   </h3>
                   <p className="text-muted-foreground">
-                    Creating cinematic visual moods.
+                    Creating insightful dashboards and reports.
                   </p>
                 </div>
                 <div className="bg-card/30 backdrop-blur-md border border-border/40 rounded-lg p-4 shadow-sm hover:shadow-md transition-all duration-300">
                   <h3 className="text-primary font-semibold">
-                    Detail-Oriented Models
+                    Statistical Analysis
                   </h3>
                   <p className="text-muted-foreground">
-                    Combining technical precision with artistic expression.
+                    Combining technical precision with business insights.
                   </p>
                 </div>
                 <div className="bg-card/30 backdrop-blur-md border border-border/40 rounded-lg p-4 shadow-sm hover:shadow-md transition-all duration-300">
                   <h3 className="text-primary font-semibold">
-                    Stylized & Realistic Aesthetics
+                    Predictive Modeling
                   </h3>
                   <p className="text-muted-foreground">
-                    Depending on the project's narrative.
+                    Forecasting trends and outcomes for better decision-making.
                   </p>
                 </div>
               </div>
@@ -230,12 +205,12 @@ export default function About() {
                 Let's Work Together
               </h2>
               <p className="text-muted-foreground">
-                I'm open to collaborations, freelance projects, and creative
-                discussions.
+                I'm open to collaborations, data analysis projects, and
+                professional discussions.
               </p>
               <div className="flex flex-wrap gap-4">
                 <Link
-                  href="https://www.linkedin.com/in/mihir-patil-765806198/"
+                  href="https://www.linkedin.com/in/sarvesh-jathar-04947b314/"
                   target="_blank"
                   className="p-2 rounded-full bg-secondary/30 dark:bg-secondary/40 hover:bg-secondary/50 dark:hover:bg-secondary/60 shadow-sm hover:shadow-md transition-all duration-300 flex items-center justify-center"
                   aria-label="LinkedIn"
@@ -255,45 +230,45 @@ export default function About() {
                   </div>
                 </Link>
                 <Link
-                  href="https://www.artstation.com/themihirpatil11"
+                  href="https://github.com/sarvesh-114"
                   target="_blank"
                   className="p-2 rounded-full bg-secondary/30 dark:bg-secondary/40 hover:bg-secondary/50 dark:hover:bg-secondary/60 shadow-sm hover:shadow-md transition-all duration-300 flex items-center justify-center"
-                  aria-label="ArtStation"
+                  aria-label="GitHub"
                 >
                   <div className="bg-gray-200 dark:bg-gray-800 rounded-full p-1">
                     <Image
                       src={
                         resolvedTheme === "dark"
-                          ? "/logos_darkMode/artstation_darkMode.png"
-                          : "/logos_colored/artstation_colored.png"
+                          ? "/logos_darkMode/github_darkMode.png"
+                          : "/logos_lightMode/github_lightMode.png"
                       }
-                      alt="ArtStation"
+                      alt="GitHub"
                       width={20}
                       height={20}
                       className="object-contain"
                     />
                   </div>
                 </Link>
-                <Link
-                  href="https://www.instagram.com/mihirpatil_"
+                {/* <Link
+                  href="https://twitter.com/sarveshjathar"
                   target="_blank"
                   className="p-2 rounded-full bg-secondary/30 dark:bg-secondary/40 hover:bg-secondary/50 dark:hover:bg-secondary/60 shadow-sm hover:shadow-md transition-all duration-300 flex items-center justify-center"
-                  aria-label="Instagram"
+                  aria-label="Twitter"
                 >
                   <div className="bg-gray-200 dark:bg-gray-800 rounded-full p-1">
                     <Image
                       src={
                         resolvedTheme === "dark"
-                          ? "/logos_darkMode/instagram_darkMode.png"
-                          : "/logos_lightMode/instagram_lightMode.png"
+                          ? "/logos_darkMode/twitter_darkMode.png"
+                          : "/logos_lightMode/twitter_lightMode.png"
                       }
-                      alt="Instagram"
+                      alt="Twitter"
                       width={20}
                       height={20}
                       className="object-contain"
                     />
                   </div>
-                </Link>
+                </Link> */}
               </div>
             </section>
           </div>

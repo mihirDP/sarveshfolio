@@ -4,7 +4,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: "Mihir Patil | Portfolio",
+  title: "Sarvesh Jathar | Portfolio",
   description: "Personal Portfolio",
   generator: "Vercel",
 };
@@ -22,7 +22,7 @@ export default function RootLayout({
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;800&display=swap"
         />
-        <link rel="icon" href="/mihirM.png" />
+        <link rel="icon" href="/sarveshM.png" />
       </head>
       <body>
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>

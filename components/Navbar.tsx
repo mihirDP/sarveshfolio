@@ -39,7 +39,7 @@ export function Navbar() {
       {/* Logo */}
       <Link href="/" className="flex items-center space-x-2 px-2 group">
         <div className="text-gray-800 dark:text-white text-lg font-bold tracking-wide">
-          MIHIR
+          SARVESH
         </div>
       </Link>
 
@@ -60,7 +60,7 @@ export function Navbar() {
                 <DropdownMenuContent align="center">
                   <DropdownMenuItem asChild>
                     <Link
-                      href="/Resume/Mihir_Patil_3D_Environment_Artist.pdf"
+                      href="/Resume/Sarvesh_Resume.pdf"
                       target="_blank"
                       className="flex items-center"
                     >
@@ -111,7 +111,7 @@ export function Navbar() {
             <li key={index}>
               {item.type === "dropdown" ? (
                 <Link
-                  href="/Resume/Mihir_Patil_3D_Environment_Artist.pdf"
+                  href="/Resume/Sarvesh_Resume.pdf"
                   target="_blank"
                   className={cn(
                     "flex items-center px-4 py-2.5 rounded-[var(--radius)] text-gray-700 dark:text-gray-200 text-sm font-medium hover:text-gray-900 dark:hover:text-white hover:bg-primary/5 dark:hover:bg-primary/10 transition-all duration-300"

@@ -1,6 +1,7 @@
 "use client";
 import { Navbar } from "@/components/Navbar";
 import ProjectCarousal from "@/components/ProjectCarousal";
+import SocialIcons from "@/components/SocialIcons";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -25,53 +26,34 @@ import { useEffect, useState } from "react";
 export default function Portfolio() {
   const [open, setOpen] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const { resolvedTheme } = useTheme();
+
+  // This effect ensures hydration is complete before rendering theme-dependent content
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   // Function to get the appropriate logo path based on the current theme
   const getLogoPath = (software) => {
-    const theme = resolvedTheme || "dark";
-
-    if (theme === "dark") {
-      // Dark mode logos
-      switch (software) {
-        case "Blender":
-          return "/logos_darkMode/blender_darkMode.png";
-        case "Maya":
-          return "/logos_colored/maya__colored.png";
-        case "ZBrush":
-          return "/logos_darkMode/zbrush_darkMode.png";
-        case "Substance Painter":
-          return "/logos_darkMode/Adobe_Substance_3D_Painter_icon_darkMode.svg";
-        case "Unreal Engine":
-          return "/logos_darkMode/UE_darkMode.png";
-        case "Marvelous Designer":
-          return "/logos_colored/Marvelous-designer__colored.svg";
-        case "3DS Max":
-          return "/logos_colored/3Ds_colored.png";
-        default:
-          return "/placeholder-logo.svg";
-      }
-    } else {
-      // Light mode logos
-      switch (software) {
-        case "Unreal Engine":
-          return "/logos_lightMode/UE_lightMode.png";
-        case "ZBrush":
-          return "/logos_lightMode/Zbrush_lightMode.png";
-        // For others, fallback to colored or dark mode if light mode isn't available
-        case "Blender":
-          return "/logos_colored/blender_colored.png";
-        case "Maya":
-          return "/logos_colored/maya__colored.png";
-        case "Substance Painter":
-          return "/logos_colored/subpainter_colored.png";
-        case "Marvelous Designer":
-          return "/logos_colored/Marvelous-designer__colored.svg";
-        case "3DS Max":
-          return "/logos_colored/3Ds_colored.png";
-        default:
-          return "/placeholder-logo.svg";
-      }
+    // Data Analysis Tools - use the same path regardless of theme
+    switch (software) {
+      case "Python":
+        return "/logos_colored/data_logo/python.png";
+      case "Power BI":
+        return "/logos_colored/data_logo/powerbl.png";
+      case "MySQL":
+        return "/logos_colored/data_logo/mysql.png";
+      case "Excel":
+        return "/logos_colored/data_logo/excel.png";
+      case "Tableau":
+        return "/logos_colored/data_logo/tableau.svg";
+      case "Pandas":
+        return "/logos_colored/data_logo/pandas.png";
+      case "R":
+        return "/logos_colored/data_logo/r.png";
+      default:
+        return "/placeholder-logo.svg";
     }
   };
 
@@ -106,8 +88,8 @@ export default function Portfolio() {
               <div className="hidden lg:grid lg:grid-cols-[1fr_1fr] items-center gap-12 xl:gap-16">
                 {/* Left Column: Content */}
                 <div className="space-y-8 text-left">
-                  <div className="inline-block px-3 py-1 rounded-full bg-primary/10 dark:bg-primary/20 border border-primary/20 text-primary text-sm font-medium mb-2 shadow-sm">
-                    3D Artist & Designer
+                  <div className="inline-block px-3 py-1 rounded-full bg-primary/10 dark:bg-primary/20 border border-primary/20 text-primary text-sm font-medium mb-2 shadow-sm relative overflow-hidden before:absolute before:inset-0 before:-translate-x-full before:animate-[shimmer_2s_infinite] before:bg-gradient-to-r before:from-transparent before:via-white/10 before:to-transparent">
+                    Data Analyst & Visualization Expert
                   </div>
 
                   <h1
@@ -115,8 +97,8 @@ export default function Portfolio() {
                       isLoaded ? "animate-fade-in-up animate-delay-300" : ""
                     }`}
                   >
-                    I create <span className="text-primary">3D worlds</span>,
-                    assets, and animations.
+                    I transform <span className="text-primary">data</span> into
+                    actionable insights.
                   </h1>
 
                   <p
@@ -124,9 +106,9 @@ export default function Portfolio() {
                       isLoaded ? "animate-fade-in-up animate-delay-500" : ""
                     }`}
                   >
-                    Bringing imagination to life through clean, detailed 3D
-                    design, modeling, and animation with a focus on precision
-                    and visual storytelling.
+                    Turning complex datasets into clear, impactful
+                    visualizations and business intelligence solutions with a
+                    focus on accuracy and strategic decision-making.
                   </p>
 
                   <div
@@ -152,52 +134,7 @@ export default function Portfolio() {
                   </div>
 
                   {/* Social Icons - Moved to left column */}
-                  <div className="flex items-center space-x-4 pt-4">
-                    {[
-                      {
-                        name: "LinkedIn",
-                        href: "https://www.linkedin.com/in/mihir-patil-765806198/",
-                        logoDark: "/logos_darkMode/linkedin_darkMode.png",
-                        logoLight: "/logos_colored/linkedin_colored.svg",
-                      },
-                      {
-                        name: "ArtStation",
-                        href: "https://www.artstation.com/themihirpatil11",
-                        logoDark: "/logos_darkMode/artstation_darkMode.png",
-                        logoLight: "/logos_colored/artstation_colored.png",
-                      },
-                      {
-                        name: "Behance",
-                        href: "https://www.behance.net/mihirpatil8",
-                        logoDark: "/logos_darkMode/behance_darkMode.png",
-                        logoLight: "/logos_colored/behance_colored.png",
-                      },
-                    ].map((social, index) => (
-                      <Link
-                        key={index}
-                        href={social.href}
-                        className={`p-2 rounded-full bg-secondary/30 dark:bg-secondary/40 hover:bg-secondary/50 dark:hover:bg-secondary/60 shadow-sm hover:shadow-md transition-all duration-300 flex items-center justify-center animate-on-load ${
-                          isLoaded ? "animate-fade-in-up" : ""
-                        }`}
-                        style={{ animationDelay: `${0.8 + index * 0.1}s` }}
-                        aria-label={social.name}
-                      >
-                        <div className="bg-white dark:bg-gray-800 rounded-full p-1">
-                          <Image
-                            src={
-                              resolvedTheme === "dark"
-                                ? social.logoDark
-                                : social.logoLight
-                            }
-                            alt={social.name}
-                            width={20}
-                            height={20}
-                            className="object-contain"
-                          />
-                        </div>
-                      </Link>
-                    ))}
-                  </div>
+                  <SocialIcons isLoaded={isLoaded} />
                 </div>
 
                 {/* Right Column: Image */}
@@ -206,22 +143,24 @@ export default function Portfolio() {
                   <div className="relative overflow-hidden rounded-2xl border border-border/40 bg-card/30 p-2 shadow-[0_4px_16px_rgba(0,0,0,0.06)] dark:shadow-[0_4px_16px_rgba(0,0,0,0.15)]">
                     <div className="aspect-[4/3] w-full overflow-hidden rounded-xl">
                       <Image
-                        src="/mihir_01.png"
+                        src="/gigachad.jpg"
                         alt="Professional Portrait"
-                        fill
-                        className="object-cover transition-all duration-500 ease-out hover:scale-105"
+                        width={800}
+                        height={600}
+                        priority
+                        className="object-cover w-full h-full transition-all duration-500 ease-out hover:scale-105"
                       />
                     </div>
 
                     {/* Image overlay with stats */}
                     <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
                       <div className="px-3 py-1.5 rounded-lg bg-background/90 dark:bg-background/80 backdrop-blur-sm text-xs font-medium border border-border/40 shadow-sm">
-                        3D Artist | Graphic Designer
+                        Data Analyst
                       </div>
 
                       <div className="px-3 py-1.5 rounded-lg bg-background/90 dark:bg-background/80 backdrop-blur-sm text-xs font-medium border border-border/40 flex items-center gap-1.5 shadow-sm">
                         <Sparkles className="h-3.5 w-3.5 text-primary" />
-                        Works at Foodett
+                        Open to Work
                       </div>
                     </div>
                   </div>
@@ -240,7 +179,7 @@ export default function Portfolio() {
                       }`}
                     >
                       <Image
-                        src="/mihir_01.png"
+                        src="/gigachad.jpg"
                         alt="Professional Portrait"
                         width={400}
                         height={300}
@@ -251,12 +190,12 @@ export default function Portfolio() {
                     {/* Image overlay with stats */}
                     <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
                       <div className="px-3 py-1.5 rounded-lg bg-background/90 dark:bg-background/80 backdrop-blur-sm text-xs font-medium border border-border/40 shadow-sm">
-                        3D Artist
+                        Data Analyst
                       </div>
 
                       <div className="px-3 py-1.5 rounded-lg bg-background/90 dark:bg-background/80 backdrop-blur-sm text-xs font-medium border border-border/40 flex items-center gap-1.5 shadow-sm">
                         <Sparkles className="h-3.5 w-3.5 text-primary" />
-                        Works at Foodett
+                        Open to Work
                       </div>
                     </div>
                   </div>
@@ -265,7 +204,7 @@ export default function Portfolio() {
                 {/* Content */}
                 <div className="space-y-6 max-w-4xl">
                   <div className="inline-block px-3 py-1 rounded-full bg-primary/10 dark:bg-primary/20 border border-primary/20 text-primary text-sm font-medium shadow-sm">
-                    3D Artist & Designer
+                    Data Analyst & Visualization Expert
                   </div>
 
                   <h1
@@ -273,8 +212,8 @@ export default function Portfolio() {
                       isLoaded ? "animate-fade-in-up animate-delay-300" : ""
                     }`}
                   >
-                    I create <span className="text-primary">3D worlds</span>,
-                    assets, and animations.
+                    I transform <span className="text-primary">data</span> into
+                    actionable insights.
                   </h1>
 
                   <p
@@ -282,9 +221,9 @@ export default function Portfolio() {
                       isLoaded ? "animate-fade-in-up animate-delay-500" : ""
                     }`}
                   >
-                    Bringing imagination to life through clean, detailed 3D
-                    design, modeling, and animation with a focus on precision
-                    and visual storytelling.
+                    Turning complex datasets into clear, impactful
+                    visualizations and business intelligence solutions with a
+                    focus on accuracy and strategic decision-making.
                   </p>
 
                   <div
@@ -315,22 +254,28 @@ export default function Portfolio() {
                   {[
                     {
                       name: "LinkedIn",
-                      href: "https://www.linkedin.com/in/mihir-patil-765806198/",
+                      href: "https://www.linkedin.com/in/sarvesh-jathar-04947b314/",
                       logoDark: "/logos_darkMode/linkedin_darkMode.png",
                       logoLight: "/logos_colored/linkedin_colored.svg",
                     },
                     {
-                      name: "ArtStation",
-                      href: "https://www.artstation.com/themihirpatil11",
-                      logoDark: "/logos_darkMode/artstation_darkMode.png",
-                      logoLight: "/logos_colored/artstation_colored.png",
+                      name: "GitHub",
+                      href: "https://github.com/sarvesh-114",
+                      logoDark: "/logos_darkMode/github_darkMode.png",
+                      logoLight: "/logos_lightMode/github_lightMode.png",
                     },
-                    {
-                      name: "Behance",
-                      href: "https://www.behance.net/mihirpatil8",
-                      logoDark: "/logos_darkMode/behance_darkMode.png",
-                      logoLight: "/logos_colored/behance_colored.png",
-                    },
+                    // {
+                    //   name: "ArtStation",
+                    //   href: "https://www.artstation.com/themihirpatil11",
+                    //   logoDark: "/logos_darkMode/artstation_darkMode.png",
+                    //   logoLight: "/logos_colored/artstation_colored.png",
+                    // },
+                    // {
+                    //   name: "Behance",
+                    //   href: "https://www.behance.net/mihirpatil8",
+                    //   logoDark: "/logos_darkMode/behance_darkMode.png",
+                    //   logoLight: "/logos_colored/behance_colored.png",
+                    // },
                   ].map((social, index) => (
                     <Link
                       key={index}
@@ -386,34 +331,37 @@ export default function Portfolio() {
                     isLoaded ? "animate-fade-in-up animate-delay-300" : ""
                   }`}
                 >
-                  Specialized skills in creating detailed 3D assets and
-                  environments with a focus on realism and visual storytelling
+                  Specialized skills in transforming complex data into
+                  actionable insights with a focus on business intelligence and
+                  data visualization
                 </p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 max-w-7xl mx-auto">
                 {[
                   {
-                    icon: <MapPin className="h-6 w-6" />,
-                    title: "3D Environment",
+                    icon: <Layers className="h-6 w-6" />,
+                    title: "Data Visualization",
                     description:
-                      "Creating immersive worlds and believable atmospheric environments",
+                      "Creating insightful dashboards and interactive reports that tell compelling data stories",
+                  },
+                  {
+                    icon: <Target className="h-6 w-6" />,
+                    title: "Business Intelligence",
+                    description:
+                      "Transforming raw data into strategic insights for informed decision-making",
                   },
                   {
                     icon: <Cube className="h-6 w-6" />,
-                    title: "3D Modeling",
+                    title: "Data Analysis",
                     description:
-                      "Crafting detailed assets and props with precision",
-                  },
-                  {
-                    icon: <Play className="h-6 w-6" />,
-                    title: "Animation",
-                    description: "Bringing static models to life",
+                      "Uncovering patterns and trends through statistical analysis and modeling",
                   },
                   {
                     icon: <Grid className="h-6 w-6" />,
-                    title: "Digital Sculpting",
-                    description: "Sculpting sculptures; even humans!",
+                    title: "Database Management",
+                    description:
+                      "Designing and optimizing databases for efficient data storage and retrieval",
                   },
                 ].map((item, index) => (
                   <Card
@@ -465,19 +413,48 @@ export default function Portfolio() {
                     isLoaded ? "animate-fade-in-up animate-delay-300" : ""
                   }`}
                 >
-                  Professional software I use to bring creative visions to life
+                  Professional tools I use to analyze data and create impactful
+                  visualizations
                 </p>
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-7 gap-4 sm:gap-6 max-w-6xl mx-auto">
                 {[
-                  { name: "Blender" },
-                  { name: "Maya" },
-                  { name: "ZBrush" },
-                  { name: "Substance Painter" },
-                  { name: "Unreal Engine" },
-                  { name: "Marvelous Designer" },
-                  { name: "3DS Max" },
+                  {
+                    name: "Python",
+                    logoDark: "/logos_colored/data_logo/python.png",
+                    logoLight: "/logos_colored/data_logo/python.png",
+                  },
+                  {
+                    name: "Power BI",
+                    logoDark: "/logos_colored/data_logo/powerbl.png",
+                    logoLight: "/logos_colored/data_logo/powerbl.png",
+                  },
+                  {
+                    name: "MySQL",
+                    logoDark: "/logos_colored/data_logo/mysql.png",
+                    logoLight: "/logos_colored/data_logo/mysql.png",
+                  },
+                  {
+                    name: "Excel",
+                    logoDark: "/logos_colored/data_logo/excel.png",
+                    logoLight: "/logos_colored/data_logo/excel.png",
+                  },
+                  {
+                    name: "Tableau",
+                    logoDark: "/logos_colored/data_logo/tableau.svg",
+                    logoLight: "/logos_colored/data_logo/tableau.svg",
+                  },
+                  {
+                    name: "Pandas",
+                    logoDark: "/logos_colored/data_logo/pandas.png",
+                    logoLight: "/logos_colored/data_logo/pandas.png",
+                  },
+                  {
+                    name: "R",
+                    logoDark: "/logos_colored/data_logo/r.png",
+                    logoLight: "/logos_colored/data_logo/r.png",
+                  },
                 ].map((tool, index) => (
                   <div
                     key={index}
@@ -534,8 +511,8 @@ export default function Portfolio() {
                     isLoaded ? "animate-fade-in-up animate-delay-300" : ""
                   }`}
                 >
-                  A passionate 3D artist with a focus on creating immersive
-                  digital environments
+                  A passionate Data Analyst with a focus on transforming complex
+                  data into actionable business insights
                 </p>
               </div>
 
@@ -553,21 +530,25 @@ export default function Portfolio() {
                   </div>
                   <div className="text-muted-foreground space-y-3 sm:space-y-4 text-sm sm:text-base">
                     <p>
-                      With over years of experience in 3D art and 3D Environment
-                      Designing, I've had the privilege of working on diverse
-                      projects ranging from working on mythical divine beings to
-                      3D environments and animated shorts aka reels.
+                      With a strong foundation in data analysis and
+                      visualization, I've worked on diverse projects across
+                      multiple domains including sales analytics, customer
+                      behavior analysis, and predictive modeling. My experience
+                      spans from data cleaning and transformation to creating
+                      interactive dashboards that drive business decisions.
                     </p>
                     <p>
-                      My passion for creating digital environments drives me to
-                      constantly push the boundaries of what's possible in 3D
-                      art. I believe that great 3D work combines technical
-                      expertise with artistic vision.
+                      My passion for uncovering insights from data drives me to
+                      constantly improve my analytical skills and stay updated
+                      with the latest tools and techniques. I believe that
+                      effective data analysis combines technical expertise with
+                      business acumen and clear communication.
                     </p>
                     <p>
-                      When I'm not crafting digital worlds, you'll find me
-                      exploring new techniques, experimenting with emerging
-                      technologies, and sharing knowledge with the 3D community.
+                      When I'm not analyzing data, you'll find me exploring new
+                      visualization techniques, learning about machine learning
+                      algorithms, and participating in data science communities
+                      and hackathons.
                     </p>
                   </div>
                 </div>
@@ -587,19 +568,21 @@ export default function Portfolio() {
                     <div className="flex items-center gap-3 p-3 rounded-lg border border-border/40 bg-card/20 dark:bg-card/10 shadow-sm">
                       <Award className="h-4 w-4 sm:h-5 sm:w-5 text-primary flex-shrink-0" />
                       <span className="text-foreground/80 text-sm sm:text-base">
-                        Quick in adapting according to environments
+                        Proficient in data cleaning and transformation
+                        techniques
                       </span>
                     </div>
                     <div className="flex items-center gap-3 p-3 rounded-lg border border-border/40 bg-card/20 dark:bg-card/10 shadow-sm">
                       <Target className="h-4 w-4 sm:h-5 sm:w-5 text-primary flex-shrink-0" />
                       <span className="text-foreground/80 text-sm sm:text-base">
-                        Worked on variety of Personal Projects
+                        Experienced in creating interactive dashboards and
+                        reports
                       </span>
                     </div>
                     <div className="flex items-center gap-3 p-3 rounded-lg border border-border/40 bg-card/20 dark:bg-card/10 shadow-sm">
                       <CircleFadingPlus className="h-4 w-4 sm:h-5 sm:w-5 text-primary flex-shrink-0" />
                       <span className="text-foreground/80 text-sm sm:text-base">
-                        Specialized in Realtime Rendering
+                        Skilled in statistical analysis and predictive modeling
                       </span>
                     </div>
                   </div>
@@ -615,15 +598,15 @@ export default function Portfolio() {
 
                       <div className="flex flex-wrap gap-2 pl-3">
                         {[
-                          "Environment Designing",
-                          "3D Modeling",
-                          "Texturing Painting",
-                          "Prop Designing",
-                          "Animation",
-                          "3D Costume Designing",
-                          "Digital Sculpting",
-                          "Game Assets",
-                          "...",
+                          "Data Visualization",
+                          "Statistical Analysis",
+                          "SQL & Database Design",
+                          "Python Programming",
+                          "Dashboard Creation",
+                          "ETL Processes",
+                          "Machine Learning",
+                          "Business Intelligence",
+                          "Data Storytelling",
                         ].map((skill, index) => (
                           <Badge
                             key={index}
@@ -653,7 +636,7 @@ export default function Portfolio() {
                     isLoaded ? "animate-fade-in-up animate-delay-100" : ""
                   }`}
                 >
-                  Featured Work
+                  Data Analysis Portfolio
                 </div>
 
                 <h2
@@ -661,7 +644,7 @@ export default function Portfolio() {
                     isLoaded ? "animate-fade-in-up animate-delay-200" : ""
                   }`}
                 >
-                  Projects <span className="text-primary">Showcase</span>
+                  Analytics <span className="text-primary">Projects</span>
                 </h2>
 
                 <p
@@ -669,7 +652,8 @@ export default function Portfolio() {
                     isLoaded ? "animate-fade-in-up animate-delay-300" : ""
                   }`}
                 >
-                  Explore my latest 3D projects and creative work
+                  Explore my latest data visualization and business intelligence
+                  work
                 </p>
               </div>
 
@@ -716,9 +700,9 @@ export default function Portfolio() {
                       isLoaded ? "animate-fade-in-up animate-delay-300" : ""
                     }`}
                   >
-                    Have a project in mind or want to collaborate? I'd love to
-                    hear from you. Let's discuss how we can bring your vision to
-                    life.
+                    Need help with data analysis or visualization? I'm always
+                    open to new opportunities and collaborations. Let's discuss
+                    how I can help transform your data into valuable insights.
                   </p>
 
                   <div
@@ -736,11 +720,11 @@ export default function Portfolio() {
                     </Button>
 
                     <Link
-                      href="mailto:mihirpatil.work@gmail.com"
+                      href="mailto: sarveshjathar448@gmail.com"
                       className="text-foreground/80 hover:text-foreground hover:border-foreground/20 transition-colors flex items-center gap-2 w-full sm:w-auto justify-center"
                     >
                       <Mail className="h-4 w-4" />
-                      mihirpatil.work@gmail.com
+                      sarveshjathar448@gmail.com
                     </Link>
                   </div>
                 </div>
@@ -758,7 +742,7 @@ export default function Portfolio() {
               <div className="flex flex-col md:flex-row justify-between items-center gap-4 md:gap-6">
                 <div className="text-muted-foreground text-sm sm:text-base text-center md:text-left">
                   <p>
-                    &copy; {new Date().getFullYear()} Mihir Patil. All rights
+                    &copy; {new Date().getFullYear()} Sarvesh Jathar. All rights
                     reserved.
                   </p>
                 </div>
@@ -791,28 +775,21 @@ export default function Portfolio() {
                     {
                       name: "LinkedIn",
                       logoDark: "/logos_darkMode/linkedin_darkMode.png",
-                      logoLight: "/logos_lightMode/linkedin_lightMode.png",
-                      href: "https://www.linkedin.com/in/mihir-patil-765806198/",
+                      logoLight: "/logos_darkMode/linkedin_darkMode.png",
+                      href: "https://www.linkedin.com/in/sarvesh-jathar-04947b314/",
                     },
                     {
-                      name: "ArtStation",
-                      logoDark: "/logos_darkMode/artstation_darkMode.png",
-                      logoLight: "/logos_lightMode/artstation_lightMode.png",
-                      href: "https://www.artstation.com/themihirpatil11",
+                      name: "GitHub",
+                      logoDark: "/logos_darkMode/github_darkMode.png",
+                      logoLight: "/logos_lightMode/github_lightMode.png",
+                      href: "https://github.com/sarvesh-114",
                     },
-                    {
-                      name: "Behance",
-                      logoDark: "/logos_darkMode/behance_darkMode.png",
-                      logoLight: "/logos_lightMode/behance_lightMode.png",
-                      href: "https://www.behance.net/mihirpatil8",
-                    },
-
-                    {
-                      name: "Instagram",
-                      href: "https://www.instagram.com/themihirpatil11",
-                      logoDark: "/logos_darkMode/instagram_darkMode.png",
-                      logoLight: "/logos_colored/instagram_colored.png",
-                    },
+                    // {
+                    //   name: "Twitter",
+                    //   logoDark: "/placeholder-logo.svg",
+                    //   logoLight: "/placeholder-logo.svg",
+                    //   href: "https://twitter.com/sarveshjathar",
+                    // },
                   ].map((social, index) => (
                     <Link
                       key={index}
@@ -825,11 +802,7 @@ export default function Portfolio() {
                     >
                       <div className="bg-white dark:bg-gray-800 rounded-full p-1">
                         <Image
-                          src={
-                            resolvedTheme === "dark"
-                              ? social.logoDark
-                              : social.logoLight
-                          }
+                          src={social.logoDark}
                           alt={social.name}
                           width={16}
                           height={16}

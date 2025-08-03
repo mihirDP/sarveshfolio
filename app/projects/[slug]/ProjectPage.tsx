@@ -212,21 +212,37 @@ const ProjectPage: React.FC<ProjectPageProps> = ({ project }) => {
 
     // Map software names to their respective logo paths
     switch (softwareKey) {
-      // Logos with all three versions (colored, dark, light)
-      case "unrealengine":
-        return resolvedTheme === "dark"
-          ? "/logos_darkMode/UE_darkMode.png"
-          : resolvedTheme === "light"
-          ? "/logos_lightMode/UE_lightMode.png"
-          : "/logos_darkMode/UE_darkMode.png"; // Fallback to dark mode version
+      // Data Analytics Software Logos
+      case "python":
+      case "Python":
+        return "/logos_colored/data_logo/python.png";
 
-      case "zbrush":
-        return resolvedTheme === "dark"
-          ? "/logos_darkMode/zbrush_darkMode.png"
-          : resolvedTheme === "light"
-          ? "/logos_lightMode/Zbrush_lightMode.png"
-          : "/logos_darkMode/zbrush_darkMode.png"; // Fallback to dark mode version
+      case "powerbi":
+      case "power bi":
+      case "Power BI":
+        return "/logos_colored/data_logo/powerbl.png";
 
+      case "excel":
+      case "Excel":
+        return "/logos_colored/data_logo/excel.png";
+
+      case "mysql":
+      case "MySQL":
+        return "/logos_colored/data_logo/mysql.png";
+
+      case "pandas":
+      case "Pandas":
+        return "/logos_colored/data_logo/pandas.png";
+
+      case "r":
+      case "R":
+        return "/logos_colored/data_logo/r.png";
+
+      case "tableau":
+      case "Tableau":
+        return "/logos_colored/data_logo/tableau.svg";
+
+      // Social Media Logos
       case "instagram":
         return resolvedTheme === "dark"
           ? "/logos_darkMode/instagram_darkMode.png"
@@ -234,17 +250,19 @@ const ProjectPage: React.FC<ProjectPageProps> = ({ project }) => {
           ? "/logos_lightMode/instagram_lightMode.png"
           : "/logos_darkMode/instagram_darkMode.png"; // Fallback to dark mode version
 
-      // Logos with colored and dark versions
-      case "blender":
+      case "linkedin":
         return resolvedTheme === "dark"
-          ? "/logos_darkMode/blender_darkMode.png"
-          : "/logos_colored/blender_colored.png";
+          ? "/logos_darkMode/linkedin_darkMode.png"
+          : "/logos_colored/linkedin_colored.svg";
 
-      case "substancepainter":
+      case "github":
         return resolvedTheme === "dark"
-          ? "/logos_darkMode/Adobe_Substance_3D_Painter_icon_darkMode.svg"
-          : "/logos_colored/subpainter_colored.png";
+          ? "/logos_darkMode/github_darkMode.png"
+          : resolvedTheme === "light"
+          ? "/logos_lightMode/github_lightMode.png"
+          : "/logos_darkMode/github_darkMode.png";
 
+      // Retained for backward compatibility
       case "behance":
         return resolvedTheme === "dark"
           ? "/logos_darkMode/behance_darkMode.png"
@@ -254,27 +272,6 @@ const ProjectPage: React.FC<ProjectPageProps> = ({ project }) => {
         return resolvedTheme === "dark"
           ? "/logos_darkMode/artstation_darkMode.png"
           : "/logos_colored/artstation_colored.png";
-
-      case "linkedin":
-        return resolvedTheme === "dark"
-          ? "/logos_darkMode/linkedin_darkMode.png"
-          : "/logos_colored/linkedin_colored.svg";
-
-      // Logos with only colored versions
-      case "3dsmax":
-        return "/logos_colored/3Ds_colored.png";
-
-      case "marvelousdesigner":
-        return "/logos_colored/Marvelous-designer__colored.svg";
-
-      case "maya":
-        return "/logos_colored/maya__colored.png";
-
-      // Logos with only dark versions
-      case "substance3d":
-        return resolvedTheme === "dark"
-          ? "/logos_darkMode/Adobe_Substance_3D_icon_darkMode.svg"
-          : "/placeholder-logo.svg";
 
       // Default fallback
       default:

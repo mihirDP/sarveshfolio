@@ -85,7 +85,7 @@ export default function ContactPage() {
               isLoaded ? "animate-fade-in-up" : ""
             }`}
           >
-            Let's Create Something Amazing
+            Let's Work on Data Projects Together
           </h1>
 
           <Card
@@ -143,7 +143,7 @@ export default function ContactPage() {
                       <FormItem>
                         <FormControl>
                           <Textarea
-                            placeholder="Tell me about your project..."
+                            placeholder="Tell me about your data analysis needs..."
                             rows={4}
                             className="bg-white/10 border-white/20 text-white placeholder:text-gray-400 focus:border-cyan-400 text-sm sm:text-base"
                             {...field}
@@ -171,11 +171,11 @@ export default function ContactPage() {
                 </p>
                 <div className="inline-flex">
                   <Link
-                    href="mailto:patilmi4441@gmail.com"
+                    href="mailto:sarveshjathar448@gmail.com"
                     className="text-cyan-400 flex items-center justify-center space-x-2 text-sm sm:text-base hover:text-cyan-300 transition-colors"
                   >
                     <Mail className="h-4 w-4" />
-                    <span>patilmi4441@gmail.com</span>
+                    <span>sarveshjathar448@gmail.com</span>
                   </Link>
                 </div>
               </div>

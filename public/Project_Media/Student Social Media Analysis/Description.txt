@@ -1,0 +1,1 @@
+This project explores how social media addiction impacts students’ mental health, sleep patterns, academic performance, and daily life. Using a real-world survey dataset, we transformed raw data into powerful insights using Python, MySQL, and Power BI.

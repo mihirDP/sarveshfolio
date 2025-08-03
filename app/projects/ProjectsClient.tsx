@@ -43,69 +43,54 @@ const getLogoPath = (software: string, theme: string | undefined): string => {
 
   // Map software names to their respective logo paths
   switch (softwareKey) {
-    // Logos with all three versions (colored, dark, light)
-    case "unrealengine":
-      return theme === "dark"
-        ? "/logos_darkMode/UE_darkMode.png"
-        : theme === "light"
-        ? "/logos_lightMode/UE_lightMode.png"
-        : "/logos_darkMode/UE_darkMode.png"; // Fallback to dark mode version
+    // Data Analysis Tools
+    case "python":
+      return "/logos_colored/data_logo/python.png";
 
-    case "zbrush":
+    case "powerbi":
+      return "/logos_colored/data_logo/powerbl.png";
+
+    case "mysql":
+      return "/logos_colored/data_logo/mysql.png";
+
+    case "excel":
+      return "/logos_colored/data_logo/excel.png";
+
+    case "tableau":
+      return "/logos_colored/data_logo/tableau.svg";
+
+    case "pandas":
+      return "/logos_colored/data_logo/pandas.png";
+
+    case "r":
+      return "/logos_colored/data_logo/r.png";
+
+    // Social Media
+    case "github":
       return theme === "dark"
-        ? "/logos_darkMode/zbrush_darkMode.png"
+        ? "/logos_darkMode/github_darkMode.png"
         : theme === "light"
-        ? "/logos_lightMode/Zbrush_lightMode.png"
-        : "/logos_darkMode/zbrush_darkMode.png"; // Fallback to dark mode version
+        ? "/logos_lightMode/github_lightMode.png"
+        : "/logos_colored/github_colored.png";
+
+    case "twitter":
+      return theme === "dark"
+        ? "/logos_darkMode/twitter_darkMode.png"
+        : theme === "light"
+        ? "/logos_lightMode/twitter_lightMode.png"
+        : "/logos_colored/twitter_colored.png";
 
     case "instagram":
       return theme === "dark"
         ? "/logos_darkMode/instagram_darkMode.png"
         : theme === "light"
         ? "/logos_lightMode/instagram_lightMode.png"
-        : "/logos_darkMode/instagram_darkMode.png"; // Fallback to dark mode version
-
-    // Logos with colored and dark versions
-    case "blender":
-      return theme === "dark"
-        ? "/logos_darkMode/blender_darkMode.png"
-        : "/logos_colored/blender_colored.png";
-
-    case "substancepainter":
-      return theme === "dark"
-        ? "/logos_darkMode/Adobe_Substance_3D_Painter_icon_darkMode.svg"
-        : "/logos_colored/subpainter_colored.png";
-
-    case "behance":
-      return theme === "dark"
-        ? "/logos_darkMode/behance_darkMode.png"
-        : "/logos_colored/behance_colored.png";
-
-    case "artstation":
-      return theme === "dark"
-        ? "/logos_darkMode/artstation_darkMode.png"
-        : "/logos_colored/artstation_colored.png";
+        : "/logos_darkMode/instagram_darkMode.png";
 
     case "linkedin":
       return theme === "dark"
         ? "/logos_darkMode/linkedin_darkMode.png"
         : "/logos_colored/linkedin_colored.svg";
-
-    // Logos with only colored versions
-    case "3dsmax":
-      return "/logos_colored/3Ds_colored.png";
-
-    case "marvelousdesigner":
-      return "/logos_colored/Marvelous-designer__colored.svg";
-
-    case "maya":
-      return "/logos_colored/maya__colored.png";
-
-    // Logos with only dark versions
-    case "substance3d":
-      return theme === "dark"
-        ? "/logos_darkMode/Adobe_Substance_3D_icon_darkMode.svg"
-        : "/placeholder-logo.svg";
 
     // Default fallback
     default:

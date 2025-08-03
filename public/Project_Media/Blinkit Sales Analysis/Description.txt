@@ -1,0 +1,1 @@
+This project focuses on uncovering trends in product performance, category-level sales, and customer purchasing patterns. The insights derived from this dashboard can support better inventory planning, promotional strategies, and business decisions to boost revenue and customer satisfaction.

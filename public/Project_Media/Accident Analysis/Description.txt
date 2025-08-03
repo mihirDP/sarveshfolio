@@ -1,0 +1,1 @@
+A real-world end-to-end data analytics project aimed at identifying accident-prone zones, driver behavior patterns, legal compliance gaps, and geospatial trends to assist authorities in improving road safety and infrastructure planning.

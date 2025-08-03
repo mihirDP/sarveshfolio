@@ -1,0 +1,1 @@
+Tech SkillQuery is a data-driven Power BI project designed to help aspiring professionals around the world explore and understand the key skills required to enter top tech roles such as Machine Learning Engineer, Data Analyst, Cloud Engineer, and more.

@@ -1,0 +1,1 @@
+This end-to-end data analytics and machine learning project focuses on analyzing customer churn behavior in a telecom company using Power BI for visual analytics and Random Forest for predictive modeling. It includes two complete dashboard solutions — one for exploratory analysis and another for post-prediction insights to assist with customer retention strategies.

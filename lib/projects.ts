@@ -1,188 +1,112 @@
-import React from 'react'
-import { supabase } from './supabase'
-import { MediaItem, Project } from '@/data/projects'
+import React from "react";
+import { MediaItem, Project, projects as localProjects } from "@/data/projects";
 
 // Cache for projects data
-let projectsCache: Project[] | null = null
-let cacheTimestamp: number = 0
-const CACHE_DURATION = 5 * 60 * 1000 // 5 minutes
+let projectsCache: Project[] | null = null;
+let cacheTimestamp: number = 0;
+const CACHE_DURATION = 5 * 60 * 1000; // 5 minutes
 
-// Transform database data to match existing Project interface
-function transformProjectData(dbProject: any): Project {
-  return {
-    title: dbProject.title,
-    slug: dbProject.slug,
-    category: dbProject.categories?.map((c: any) => c.category) || [],
-    description: dbProject.description,
-    media: dbProject.media?.map((m: any) => ({
-      type: m.type as 'image' | 'video',
-      url: m.url
-    })) || [],
-    software: dbProject.software?.map((s: any) => s.software) || []
-  }
-}
+// No need for transformation function as we're using local data directly
 
 // Fetch all projects with related data
 export async function fetchProjects(): Promise<Project[]> {
   // Check cache first
-  const now = Date.now()
-  if (projectsCache && (now - cacheTimestamp) < CACHE_DURATION) {
-    return projectsCache
+  const now = Date.now();
+  if (projectsCache && now - cacheTimestamp < CACHE_DURATION) {
+    return projectsCache;
   }
 
   try {
-    // Fetch projects with all related data using joins
-    const { data: projects, error } = await supabase
-      .from('projects')
-      .select(`
-        *,
-        media:project_media(
-          type,
-          url,
-          order_index
-        ),
-        categories:project_categories(
-          category
-        ),
-        software:project_software(
-          software
-        )
-      `)
-      .order('created_at', { ascending: true })
+    // Use local projects data instead of fetching from Supabase
+    const projects = localProjects;
 
-    if (error) {
-      console.error('Error fetching projects:', error)
-      throw error
-    }
-
-    if (!projects) {
-      return []
-    }
-
-    // Sort media by order_index
-    const processedProjects = projects.map(project => {
-      const sortedMedia = project.media?.sort((a: any, b: any) => a.order_index - b.order_index) || []
-      return {
-        ...project,
-        media: sortedMedia
-      }
-    })
-
-    // Transform to match existing interface
-    const transformedProjects = processedProjects.map(transformProjectData)
-    
     // Update cache
-    projectsCache = transformedProjects
-    cacheTimestamp = now
-    
-    return transformedProjects
+    projectsCache = projects;
+    cacheTimestamp = now;
+
+    return projects;
   } catch (error) {
-    console.error('Failed to fetch projects:', error)
+    console.error("Failed to fetch projects:", error);
     // Return empty array on error to prevent app crash
-    return []
+    return [];
   }
 }
 
 // Fetch a single project by slug
-export async function fetchProjectBySlug(slug: string): Promise<Project | null> {
+export async function fetchProjectBySlug(
+  slug: string
+): Promise<Project | null> {
   try {
-    const { data: project, error } = await supabase
-      .from('projects')
-      .select(`
-        *,
-        media:project_media(
-          type,
-          url,
-          order_index
-        ),
-        categories:project_categories(
-          category
-        ),
-        software:project_software(
-          software
-        )
-      `)
-      .eq('slug', slug)
-      .single()
-
-    if (error) {
-      console.error('Error fetching project:', error)
-      return null
-    }
+    // Find project with matching slug in local data
+    const project = localProjects.find((p) => p.slug === slug);
 
     if (!project) {
-      return null
+      return null;
     }
 
-    // Sort media by order_index
-    const sortedMedia = project.media?.sort((a: any, b: any) => a.order_index - b.order_index) || []
-    const processedProject = {
-      ...project,
-      media: sortedMedia
-    }
-
-    return transformProjectData(processedProject)
+    return project;
   } catch (error) {
-    console.error('Failed to fetch project by slug:', error)
-    return null
+    console.error("Failed to fetch project by slug:", error);
+    return null;
   }
 }
 
 // Get all unique categories
 export async function fetchCategories(): Promise<string[]> {
   try {
-    const { data: categories, error } = await supabase
-      .from('project_categories')
-      .select('category')
-      .order('category')
-
-    if (error) {
-      console.error('Error fetching categories:', error)
-      return []
-    }
+    // Extract categories from local projects data
+    const allCategories = localProjects.flatMap((project) => {
+      if (Array.isArray(project.category)) {
+        return project.category;
+      } else if (project.category) {
+        return [project.category];
+      }
+      return [];
+    });
 
     // Get unique categories
-    const uniqueCategories = [...new Set(categories?.map(c => c.category) || [])]
-    return uniqueCategories
+    const uniqueCategories = [...new Set(allCategories)];
+    return uniqueCategories;
   } catch (error) {
-    console.error('Failed to fetch categories:', error)
-    return []
+    console.error("Failed to fetch categories:", error);
+    return [];
   }
 }
 
 // Clear cache (useful for development or when data is updated)
 export function clearProjectsCache(): void {
-  projectsCache = null
-  cacheTimestamp = 0
+  projectsCache = null;
+  cacheTimestamp = 0;
 }
 
 // Hook for React components to use projects data
 export function useProjects() {
-  const [projects, setProjects] = React.useState<Project[]>([])
-  const [loading, setLoading] = React.useState(true)
-  const [error, setError] = React.useState<string | null>(null)
+  const [projects, setProjects] = React.useState<Project[]>([]);
+  const [loading, setLoading] = React.useState(true);
+  const [error, setError] = React.useState<string | null>(null);
 
   const loadProjects = React.useCallback(async () => {
     try {
-      setLoading(true)
-      setError(null)
-      const data = await fetchProjects()
-      setProjects(data)
+      setLoading(true);
+      setError(null);
+      // Get projects from local data
+      const data = await fetchProjects();
+      setProjects(data);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to load projects')
+      setError(err instanceof Error ? err.message : "Failed to load projects");
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-  }, [])
+  }, []);
 
   React.useEffect(() => {
-    loadProjects()
-  }, [loadProjects])
+    loadProjects();
+  }, [loadProjects]);
 
   const refetch = React.useCallback(() => {
-    clearProjectsCache()
-    loadProjects()
-  }, [loadProjects])
+    clearProjectsCache();
+    loadProjects();
+  }, [loadProjects]);
 
-  return { projects, loading, error, refetch }
+  return { projects, loading, error, refetch };
 }
